@@ -2,446 +2,734 @@
   {
     "plantId": 1,
     "plantName": "Snake Plant",
+    "scientificName": "Sansevieria trifasciata",
     "category": "Air Purifier",
+    "originCountry": "West Africa",
     "price": 18.0,
+    "regionalPriceBDT": 1600,
     "rating": 4.8,
     "availableStock": 10,
     "careLevel": "Easy",
     "description": "A hardy plant that purifies indoor air and thrives in low light.",
-    "image": "https://images.squarespace-cdn.com/content/v1/54fbb611e4b0d7c1e151d22a/1610074066643-OP8HDJUWUH8T5MHN879K/Snake+Plant.jpg?format=1000w",
-    "providerName": "UrbanGreen Studio"
+    "uses": [
+      "Air purification (removes toxins like formaldehyde)",
+      "Ornamental indoor decoration",
+      "Used in traditional medicine for minor skin issues"
+    ],
+    "growthConditions": {
+      "light": "Low to medium indirect light",
+      "water": "Once every 2 weeks",
+      "temperature": "15°C–30°C"
+    },
+    "medicinalUses": true,
+    "marketDemand": "High urban indoor demand",
+    "providerName": "UrbanGreen Studio",
+    "image": "https://images.squarespace-cdn.com/content/v1/54fbb611e4b0d7c1e151d22a/1610074066643-OP8HDJUWUH8T5MHN879K/Snake+Plant.jpg?format=1000w"
   },
   {
     "plantId": 2,
     "plantName": "Aloe Vera",
+    "scientificName": "Aloe barbadensis miller",
     "category": "Succulent",
+    "originCountry": "Arabian Peninsula",
     "price": 12.5,
+    "regionalPriceBDT": 1100,
     "rating": 4.5,
     "availableStock": 25,
     "careLevel": "Easy",
     "description": "Ideal for low-light environments and busy owners.",
-    "image": "https://m.media-amazon.com/images/I/71vDeWZkH8L._AC_UF350,350_QL80_.jpg",
-    "providerName": "Plantify"
+    "uses": [
+      "Skin treatment and cosmetics",
+      "Air purification",
+      "Medicinal gel for burns and wounds"
+    ],
+    "growthConditions": {
+      "light": "Bright indirect sunlight",
+      "water": "Once a week",
+      "temperature": "18°C–32°C"
+    },
+    "medicinalUses": true,
+    "marketDemand": "High cosmetic and wellness demand",
+    "providerName": "Plantify",
+    "image": "https://m.media-amazon.com/images/I/71vDeWZkH8L._AC_UF350,350_QL80_.jpg"
   },
   {
     "plantId": 3,
     "plantName": "Peace Lily",
+    "scientificName": "Spathiphyllum wallisii",
     "category": "Flowering",
+    "originCountry": "Central America",
     "price": 22.0,
+    "regionalPriceBDT": 1900,
     "rating": 4.7,
     "availableStock": 15,
     "careLevel": "Moderate",
     "description": "Thrives in indirect sunlight and adds beauty to any room.",
-    "image": "https://www.mydomaine.com/thmb/N3StDx3PyGbF0Pwafv-P9-qiNZU=/900x0/filters:no_upscale():strip_icc()/1566417254329_20190821-1566417255317-b9314f1d9f7a4668a466c5ffb1913a8f.jpg",
-    "providerName": "Leaf & Root"
+    "uses": [
+      "Indoor ornamental display",
+      "Air purification (removes benzene and formaldehyde)"
+    ],
+    "growthConditions": {
+      "light": "Low to moderate indirect light",
+      "water": "Keep soil moist",
+      "temperature": "18°C–27°C"
+    },
+    "medicinalUses": false,
+    "marketDemand": "High home and office decor demand",
+    "providerName": "Leaf & Root",
+    "image": "https://www.mydomaine.com/thmb/N3StDx3PyGbF0Pwafv-P9-qiNZU=/900x0/filters:no_upscale():strip_icc()/1566417254329_20190821-1566417255317-b9314f1d9f7a4668a466c5ffb1913a8f.jpg"
   },
   {
     "plantId": 4,
     "plantName": "Spider Plant",
+    "scientificName": "Chlorophytum comosum",
     "category": "Indoor",
+    "originCountry": "South Africa",
     "price": 10.99,
+    "regionalPriceBDT": 950,
     "rating": 4.3,
     "availableStock": 30,
     "careLevel": "Easy",
     "description": "A low-maintenance plant perfect for beginners.",
-    "image": "https://cdn.mos.cms.futurecdn.net/v2/t:0,l:200,cw:1200,ch:900,q:80,w:1200/ZdQhogvwxXB836xnLsBXWE.jpg",
-    "providerName": "GreenScape"
+    "uses": ["Air purification", "Decorative indoor plant"],
+    "growthConditions": {
+      "light": "Bright, indirect sunlight",
+      "water": "Once or twice a week",
+      "temperature": "15°C–30°C"
+    },
+    "medicinalUses": false,
+    "marketDemand": "High household demand",
+    "providerName": "GreenScape",
+    "image": "https://cdn.mos.cms.futurecdn.net/v2/t:0,l:200,cw:1200,ch:900,q:80,w:1200/ZdQhogvwxXB836xnLsBXWE.jpg"
   },
   {
     "plantId": 5,
     "plantName": "Pothos",
+    "scientificName": "Epipremnum aureum",
     "category": "Air Purifier",
+    "originCountry": "Southeast Asia",
     "price": 14.75,
+    "regionalPriceBDT": 1300,
     "rating": 4.9,
     "availableStock": 18,
     "careLevel": "Easy",
     "description": "Resilient and stylish for modern homes.",
-    "image": "https://cdn.atwilltech.com/flowerdatabase/g/golden-pothos-plant-scindaspus-aureus-GP00101.425.jpg",
-    "providerName": "Nature's Nest"
+    "uses": [
+      "Air purification",
+      "Symbol of prosperity",
+      "Decorative vine for walls or hanging pots"
+    ],
+    "growthConditions": {
+      "light": "Low to medium indirect light",
+      "water": "Twice a week",
+      "temperature": "20°C–35°C"
+    },
+    "medicinalUses": false,
+    "marketDemand": "Very popular in apartments and offices",
+    "providerName": "Nature's Nest",
+    "image": "https://cdn.atwilltech.com/flowerdatabase/g/golden-pothos-plant-scindaspus-aureus-GP00101.425.jpg"
   },
   {
     "plantId": 6,
     "plantName": "ZZ Plant",
+    "scientificName": "Zamioculcas zamiifolia",
     "category": "Succulent",
+    "originCountry": "Eastern Africa",
     "price": 16.2,
+    "regionalPriceBDT": 1450,
     "rating": 4.6,
     "availableStock": 12,
     "careLevel": "Easy",
     "description": "Cleanses the air and brings a tropical touch.",
-    "image": "https://www.ugaoo.com/cdn/shop/files/1_af764eda-b091-4320-953d-e4de57387c54.jpg?v=1741698812&width=3840",
-    "providerName": "UrbanGreen Studio"
+    "uses": ["Air purification", "Indoor decoration for low-light areas"],
+    "growthConditions": {
+      "light": "Low to bright indirect light",
+      "water": "Once every 10–14 days",
+      "temperature": "18°C–32°C"
+    },
+    "medicinalUses": false,
+    "marketDemand": "High urban apartment use",
+    "providerName": "UrbanGreen Studio",
+    "image": "https://www.ugaoo.com/cdn/shop/files/1_af764eda-b091-4320-953d-e4de57387c54.jpg?v=1741698812&width=3840"
   },
   {
     "plantId": 7,
     "plantName": "Fiddle Leaf Fig",
+    "scientificName": "Ficus lyrata",
     "category": "Indoor",
+    "originCountry": "Western Africa",
     "price": 35.0,
+    "regionalPriceBDT": 3100,
     "rating": 4.4,
     "availableStock": 5,
     "careLevel": "Challenging",
     "description": "Perfect for design-focused homes.",
-    "image": "https://cdn.shopify.com/s/files/1/0621/8157/2697/files/jqkm7zdcnm7i4azpil8v_600x600_crop_center.jpg.webp?v=1750754140",
-    "providerName": "Plantify"
+    "uses": ["Home interior decor", "Air purification"],
+    "growthConditions": {
+      "light": "Bright indirect light",
+      "water": "Weekly watering",
+      "temperature": "20°C–30°C"
+    },
+    "medicinalUses": false,
+    "marketDemand": "Trendy plant for modern interiors",
+    "providerName": "Plantify",
+    "image": "https://cdn.shopify.com/s/files/1/0621/8157/2697/files/jqkm7zdcnm7i4azpil8v_600x600_crop_center.jpg.webp?v=1750754140"
   },
   {
     "plantId": 8,
     "plantName": "Rubber Plant",
+    "scientificName": "Ficus elastica",
     "category": "Tropical",
+    "originCountry": "Southeast Asia",
     "price": 20.75,
+    "regionalPriceBDT": 1800,
     "rating": 4.7,
     "availableStock": 22,
     "careLevel": "Moderate",
     "description": "A great plant for improving indoor air quality.",
-    "image": "https://abeautifulmess.com/wp-content/uploads/2023/06/rubbertree-1.jpg",
-    "providerName": "Leaf & Root"
+    "uses": ["Air purification", "Indoor decoration"],
+    "growthConditions": {
+      "light": "Bright indirect light",
+      "water": "Once a week",
+      "temperature": "18°C–30°C"
+    },
+    "medicinalUses": false,
+    "marketDemand": "Popular in tropical indoor setups",
+    "providerName": "Leaf & Root",
+    "image": "https://abeautifulmess.com/wp-content/uploads/2023/06/rubbertree-1.jpg"
   },
   {
     "plantId": 9,
     "plantName": "Areca Palm",
+    "scientificName": "Dypsis lutescens",
     "category": "Tropical",
+    "originCountry": "Madagascar",
     "price": 27.5,
+    "regionalPriceBDT": 2450,
     "rating": 4.2,
     "availableStock": 8,
     "careLevel": "Moderate",
     "description": "Adds a lush, green vibe to interiors.",
-    "image": "https://i.postimg.cc/example4.png",
-    "providerName": "GreenScape"
+    "uses": ["Air purification", "Interior landscaping"],
+    "growthConditions": {
+      "light": "Bright indirect sunlight",
+      "water": "Twice weekly",
+      "temperature": "20°C–32°C"
+    },
+    "medicinalUses": false,
+    "marketDemand": "High in resorts and lobbies",
+    "providerName": "GreenScape",
+    "image": "https://i.postimg.cc/example4.png"
   },
   {
     "plantId": 10,
     "plantName": "Chinese Evergreen",
+    "scientificName": "Aglaonema commutatum",
     "category": "Indoor",
+    "originCountry": "Philippines and Malaysia",
     "price": 19.9,
+    "regionalPriceBDT": 1750,
     "rating": 4.3,
     "availableStock": 20,
     "careLevel": "Easy",
     "description": "Perfect for beginners and shade-tolerant.",
-    "image": "https://i.postimg.cc/example5.png",
-    "providerName": "Nature's Nest"
+    "uses": ["Indoor decoration", "Air purification"],
+    "growthConditions": {
+      "light": "Low to medium light",
+      "water": "Once a week",
+      "temperature": "18°C–30°C"
+    },
+    "medicinalUses": false,
+    "marketDemand": "Consistent indoor plant market",
+    "providerName": "Nature's Nest",
+    "image": "https://i.postimg.cc/example5.png"
   },
   {
     "plantId": 11,
     "plantName": "Bamboo Palm",
+    "scientificName": "Chamaedorea seifrizii",
     "category": "Air Purifier",
+    "originCountry": "Mexico and Central America",
     "price": 29.99,
+    "regionalPriceBDT": 2700,
     "rating": 4.6,
     "availableStock": 17,
     "careLevel": "Moderate",
     "description": "Filters air and adds tropical charm.",
-    "image": "https://i.postimg.cc/example1.png",
-    "providerName": "UrbanGreen Studio"
+    "uses": ["Air purification", "Indoor landscaping", "Humidity regulation"],
+    "growthConditions": {
+      "light": "Bright, indirect light",
+      "water": "Twice a week",
+      "temperature": "18°C–30°C"
+    },
+    "medicinalUses": false,
+    "marketDemand": "High in urban interior markets",
+    "providerName": "UrbanGreen Studio",
+    "image": "https://i.postimg.cc/example1.png"
   },
   {
     "plantId": 12,
     "plantName": "English Ivy",
+    "scientificName": "Hedera helix",
     "category": "Air Purifier",
+    "originCountry": "Europe and Western Asia",
     "price": 11.99,
+    "regionalPriceBDT": 1000,
     "rating": 4.5,
     "availableStock": 14,
     "careLevel": "Moderate",
     "description": "Great for hanging baskets or shelves.",
-    "image": "https://i.postimg.cc/example2.png",
-    "providerName": "Plantify"
+    "uses": [
+      "Air purification",
+      "Wall climbing decor",
+      "Natural toxin remover"
+    ],
+    "growthConditions": {
+      "light": "Indirect to low light",
+      "water": "Keep soil moist but not soggy",
+      "temperature": "15°C–25°C"
+    },
+    "medicinalUses": true,
+    "marketDemand": "Popular for indoor vertical gardens",
+    "providerName": "Plantify",
+    "image": "https://i.postimg.cc/example2.png"
   },
   {
     "plantId": 13,
     "plantName": "Jade Plant",
+    "scientificName": "Crassula ovata",
     "category": "Succulent",
+    "originCountry": "South Africa and Mozambique",
     "price": 15.75,
+    "regionalPriceBDT": 1350,
     "rating": 4.4,
     "availableStock": 13,
     "careLevel": "Easy",
     "description": "Brings prosperity and requires little care.",
-    "image": "https://i.postimg.cc/example3.png",
-    "providerName": "Leaf & Root"
+    "uses": [
+      "Symbol of good luck",
+      "Indoor desk decor",
+      "Succulent collection plant"
+    ],
+    "growthConditions": {
+      "light": "Bright indirect sunlight",
+      "water": "Every 10–14 days",
+      "temperature": "18°C–28°C"
+    },
+    "medicinalUses": false,
+    "marketDemand": "High among home gardeners",
+    "providerName": "Leaf & Root",
+    "image": "https://i.postimg.cc/example3.png"
   },
   {
     "plantId": 14,
     "plantName": "Calathea",
+    "scientificName": "Calathea makoyana",
     "category": "Indoor",
+    "originCountry": "South America (Brazil)",
     "price": 24.2,
+    "regionalPriceBDT": 2100,
     "rating": 4.1,
     "availableStock": 9,
     "careLevel": "Challenging",
     "description": "Known for its stunning leaf patterns.",
-    "image": "https://i.postimg.cc/example4.png",
-    "providerName": "GreenScape"
+    "uses": ["Indoor decoration", "Tropical interior accent"],
+    "growthConditions": {
+      "light": "Low to medium indirect light",
+      "water": "Keep soil slightly moist",
+      "temperature": "18°C–27°C"
+    },
+    "medicinalUses": false,
+    "marketDemand": "High decorative demand in homes",
+    "providerName": "GreenScape",
+    "image": "https://i.postimg.cc/example4.png"
   },
   {
     "plantId": 15,
     "plantName": "Dracaena",
+    "scientificName": "Dracaena fragrans",
     "category": "Air Purifier",
+    "originCountry": "Africa",
     "price": 21.6,
+    "regionalPriceBDT": 1850,
     "rating": 4.3,
     "availableStock": 16,
     "careLevel": "Moderate",
     "description": "A stylish, tall houseplant with great benefits.",
-    "image": "https://i.postimg.cc/example5.png",
-    "providerName": "Nature's Nest"
+    "uses": ["Air purification", "Office and home interior decor"],
+    "growthConditions": {
+      "light": "Bright, filtered light",
+      "water": "Once weekly",
+      "temperature": "20°C–32°C"
+    },
+    "medicinalUses": false,
+    "marketDemand": "Common corporate office plant",
+    "providerName": "Nature's Nest",
+    "image": "https://i.postimg.cc/example5.png"
   },
   {
     "plantId": 16,
     "plantName": "Boston Fern",
+    "scientificName": "Nephrolepis exaltata",
     "category": "Indoor",
+    "originCountry": "Tropical Americas",
     "price": 13.5,
+    "regionalPriceBDT": 1200,
     "rating": 4.4,
     "availableStock": 19,
     "careLevel": "Moderate",
     "description": "Perfect for hanging baskets or plant stands.",
-    "image": "https://i.postimg.cc/example1.png",
-    "providerName": "UrbanGreen Studio"
+    "uses": ["Air purification", "Hanging decor", "Humidity regulation"],
+    "growthConditions": {
+      "light": "Indirect sunlight",
+      "water": "Keep soil moist",
+      "temperature": "16°C–28°C"
+    },
+    "medicinalUses": false,
+    "marketDemand": "High for hanging pot decoration",
+    "providerName": "UrbanGreen Studio",
+    "image": "https://i.postimg.cc/example1.png"
   },
   {
     "plantId": 17,
     "plantName": "Monstera",
+    "scientificName": "Monstera deliciosa",
     "category": "Tropical",
+    "originCountry": "Southern Mexico",
     "price": 26.9,
+    "regionalPriceBDT": 2400,
     "rating": 4.7,
     "availableStock": 11,
     "careLevel": "Moderate",
     "description": "Trendy plant with beautiful split leaves.",
-    "image": "https://i.postimg.cc/example2.png",
-    "providerName": "Plantify"
+    "uses": ["Interior decor", "Air purification", "Tropical landscape design"],
+    "growthConditions": {
+      "light": "Bright indirect light",
+      "water": "Once every 7–10 days",
+      "temperature": "20°C–30°C"
+    },
+    "medicinalUses": false,
+    "marketDemand": "Extremely high in modern homes",
+    "providerName": "Plantify",
+    "image": "https://i.postimg.cc/example2.png"
   },
   {
     "plantId": 18,
     "plantName": "Philodendron",
+    "scientificName": "Philodendron hederaceum",
     "category": "Indoor",
+    "originCountry": "Central and South America",
     "price": 20.0,
+    "regionalPriceBDT": 1700,
     "rating": 4.5,
     "availableStock": 21,
     "careLevel": "Easy",
     "description": "Great for trailing or hanging pots.",
-    "image": "https://i.postimg.cc/example3.png",
-    "providerName": "Leaf & Root"
+    "uses": ["Air purification", "Wall decor and indoor trailing plant"],
+    "growthConditions": {
+      "light": "Medium indirect light",
+      "water": "Twice a week",
+      "temperature": "18°C–30°C"
+    },
+    "medicinalUses": false,
+    "marketDemand": "Popular for home decor",
+    "providerName": "Leaf & Root",
+    "image": "https://i.postimg.cc/example3.png"
   },
   {
     "plantId": 19,
     "plantName": "Croton",
+    "scientificName": "Codiaeum variegatum",
     "category": "Tropical",
+    "originCountry": "Southeast Asia",
     "price": 18.75,
+    "regionalPriceBDT": 1650,
     "rating": 4.2,
     "availableStock": 10,
     "careLevel": "Challenging",
     "description": "Colorful leaves add flair to any space.",
-    "image": "https://i.postimg.cc/example4.png",
-    "providerName": "GreenScape"
+    "uses": ["Decorative indoor plant", "Outdoor ornamental plant"],
+    "growthConditions": {
+      "light": "Bright sunlight",
+      "water": "Keep soil lightly moist",
+      "temperature": "20°C–33°C"
+    },
+    "medicinalUses": false,
+    "marketDemand": "Popular for color variation and landscaping",
+    "providerName": "GreenScape",
+    "image": "https://i.postimg.cc/example4.png"
   },
-
   {
     "plantId": 20,
     "plantName": "Lavender",
+    "scientificName": "Lavandula angustifolia",
     "category": "Flowering",
+    "originCountry": "Mediterranean region",
     "price": 17.8,
+    "regionalPriceBDT": 1550,
     "rating": 4.6,
     "availableStock": 12,
     "careLevel": "Moderate",
     "description": "Fragrant herb known for its calming properties and beautiful purple blooms.",
-    "image": "https://i.postimg.cc/example6.png",
-    "providerName": "Herbal Bloom Co."
+    "uses": [
+      "Aromatherapy and essential oils",
+      "Air freshening and decoration",
+      "Medicinal for relaxation and skin care"
+    ],
+    "growthConditions": {
+      "light": "Full sunlight",
+      "water": "Once weekly, allow soil to dry",
+      "temperature": "15°C–30°C"
+    },
+    "medicinalUses": true,
+    "marketDemand": "High in herbal and beauty industries",
+    "providerName": "Herbal Bloom Co.",
+    "image": "https://i.postimg.cc/example6.png"
   },
   {
     "plantId": 21,
     "plantName": "Mint",
+    "scientificName": "Mentha spicata",
     "category": "Herb",
+    "originCountry": "Europe, Asia, and North Africa",
     "price": 9.5,
+    "regionalPriceBDT": 850,
     "rating": 4.3,
     "availableStock": 20,
     "careLevel": "Easy",
     "description": "Fast-growing and aromatic herb great for kitchens.",
-    "image": "https://i.postimg.cc/example7.png",
-    "providerName": "UrbanGreen Studio"
+    "uses": [
+      "Cooking and garnishing",
+      "Herbal tea and medicines",
+      "Natural insect repellent"
+    ],
+    "growthConditions": {
+      "light": "Full to partial sunlight",
+      "water": "Regular watering to keep soil moist",
+      "temperature": "15°C–28°C"
+    },
+    "medicinalUses": true,
+    "marketDemand": "Very high in culinary and medicinal markets",
+    "providerName": "UrbanGreen Studio",
+    "image": "https://i.postimg.cc/example7.png"
   },
   {
     "plantId": 22,
     "plantName": "Basil",
+    "scientificName": "Ocimum basilicum",
     "category": "Herb",
+    "originCountry": "India",
     "price": 10.0,
+    "regionalPriceBDT": 900,
     "rating": 4.4,
     "availableStock": 15,
     "careLevel": "Easy",
     "description": "Aromatic culinary herb perfect for indoor gardening.",
-    "image": "https://i.postimg.cc/example8.png",
-    "providerName": "Plantify"
+    "uses": ["Cooking and seasoning", "Traditional medicine", "Aromatherapy"],
+    "growthConditions": {
+      "light": "Full sunlight",
+      "water": "Water every 2–3 days",
+      "temperature": "18°C–32°C"
+    },
+    "medicinalUses": true,
+    "marketDemand": "High in herbal and organic markets",
+    "providerName": "Plantify",
+    "image": "https://i.postimg.cc/example8.png"
   },
   {
     "plantId": 23,
     "plantName": "Rosemary",
+    "scientificName": "Salvia rosmarinus",
     "category": "Herb",
+    "originCountry": "Mediterranean region",
     "price": 11.75,
+    "regionalPriceBDT": 1050,
     "rating": 4.5,
     "availableStock": 18,
     "careLevel": "Moderate",
     "description": "Hardy herb that thrives with sunlight and minimal watering.",
-    "image": "https://i.postimg.cc/example9.png",
-    "providerName": "GreenScape"
+    "uses": [
+      "Cooking and baking",
+      "Essential oils and aromatherapy",
+      "Improves memory and concentration"
+    ],
+    "growthConditions": {
+      "light": "Full sunlight",
+      "water": "Once a week; drought tolerant",
+      "temperature": "16°C–30°C"
+    },
+    "medicinalUses": true,
+    "marketDemand": "High among chefs and herbalists",
+    "providerName": "GreenScape",
+    "image": "https://i.postimg.cc/example9.png"
   },
   {
     "plantId": 24,
     "plantName": "Eucalyptus",
+    "scientificName": "Eucalyptus globulus",
     "category": "Air Purifier",
+    "originCountry": "Australia",
     "price": 22.4,
+    "regionalPriceBDT": 2000,
     "rating": 4.6,
     "availableStock": 10,
     "careLevel": "Challenging",
     "description": "Famous for its refreshing scent and wellness benefits.",
-    "image": "https://i.postimg.cc/example10.png",
-    "providerName": "Nature's Nest"
+    "uses": [
+      "Medicinal oils and vapor therapy",
+      "Air purification",
+      "Insect repellent"
+    ],
+    "growthConditions": {
+      "light": "Full sunlight",
+      "water": "Once weekly",
+      "temperature": "15°C–33°C"
+    },
+    "medicinalUses": true,
+    "marketDemand": "High in wellness and spa industries",
+    "providerName": "Nature's Nest",
+    "image": "https://i.postimg.cc/example10.png"
   },
   {
     "plantId": 25,
     "plantName": "Kalanchoe",
+    "scientificName": "Kalanchoe blossfeldiana",
     "category": "Succulent",
+    "originCountry": "Madagascar",
     "price": 13.8,
+    "regionalPriceBDT": 1200,
     "rating": 4.4,
     "availableStock": 14,
     "careLevel": "Easy",
     "description": "Colorful succulent that blooms for weeks.",
-    "image": "https://i.postimg.cc/example11.png",
-    "providerName": "Leaf & Root"
+    "uses": ["Decorative plant", "Medicinal use for wounds and inflammation"],
+    "growthConditions": {
+      "light": "Bright indirect sunlight",
+      "water": "Once every 10 days",
+      "temperature": "18°C–30°C"
+    },
+    "medicinalUses": true,
+    "marketDemand": "Moderate among succulent lovers",
+    "providerName": "Leaf & Root",
+    "image": "https://i.postimg.cc/example11.png"
   },
   {
     "plantId": 26,
     "plantName": "Begonia",
+    "scientificName": "Begonia semperflorens",
     "category": "Flowering",
+    "originCountry": "Brazil",
     "price": 16.25,
+    "regionalPriceBDT": 1450,
     "rating": 4.2,
     "availableStock": 12,
     "careLevel": "Moderate",
     "description": "Decorative flowers with colorful foliage.",
-    "image": "https://i.postimg.cc/example12.png",
-    "providerName": "UrbanGreen Studio"
+    "uses": ["Indoor and outdoor ornamentation", "Mood-boosting floral decor"],
+    "growthConditions": {
+      "light": "Indirect bright light",
+      "water": "Keep soil slightly moist",
+      "temperature": "18°C–28°C"
+    },
+    "medicinalUses": false,
+    "marketDemand": "High decorative flower plant demand",
+    "providerName": "UrbanGreen Studio",
+    "image": "https://i.postimg.cc/example12.png"
   },
   {
     "plantId": 27,
     "plantName": "Cactus",
+    "scientificName": "Cactaceae family (various species)",
     "category": "Succulent",
+    "originCountry": "North and South America",
     "price": 9.99,
+    "regionalPriceBDT": 900,
     "rating": 4.7,
     "availableStock": 25,
     "careLevel": "Easy",
     "description": "Low-maintenance desert plant with striking looks.",
-    "image": "https://i.postimg.cc/example13.png",
-    "providerName": "Plantify"
+    "uses": ["Decorative table plant", "Drought-tolerant garden decor"],
+    "growthConditions": {
+      "light": "Full sunlight",
+      "water": "Once every 2–3 weeks",
+      "temperature": "20°C–38°C"
+    },
+    "medicinalUses": false,
+    "marketDemand": "High in minimalistic decor trend",
+    "providerName": "Plantify",
+    "image": "https://i.postimg.cc/example13.png"
   },
   {
     "plantId": 28,
     "plantName": "Oxalis",
+    "scientificName": "Oxalis triangularis",
     "category": "Flowering",
+    "originCountry": "Brazil",
     "price": 12.3,
+    "regionalPriceBDT": 1100,
     "rating": 4.1,
     "availableStock": 10,
     "careLevel": "Moderate",
     "description": "A clover-like plant with deep purple leaves.",
-    "image": "https://i.postimg.cc/example14.png",
-    "providerName": "GreenScape"
+    "uses": ["Indoor ornamental decor", "Good luck symbol"],
+    "growthConditions": {
+      "light": "Indirect light",
+      "water": "Water when soil is dry to touch",
+      "temperature": "16°C–28°C"
+    },
+    "medicinalUses": false,
+    "marketDemand": "Medium, mostly for unique foliage collectors",
+    "providerName": "GreenScape",
+    "image": "https://i.postimg.cc/example14.png"
   },
   {
     "plantId": 29,
     "plantName": "Lucky Bamboo",
+    "scientificName": "Dracaena sanderiana",
     "category": "Air Purifier",
+    "originCountry": "Central Africa",
     "price": 14.5,
+    "regionalPriceBDT": 1300,
     "rating": 4.6,
     "availableStock": 22,
     "careLevel": "Easy",
     "description": "Symbol of prosperity and easy to grow in water.",
-    "image": "https://i.postimg.cc/example15.png",
-    "providerName": "Nature's Nest"
+    "uses": [
+      "Feng Shui decor",
+      "Indoor air purification",
+      "Gift for good luck"
+    ],
+    "growthConditions": {
+      "light": "Low to medium indirect light",
+      "water": "Change water every week",
+      "temperature": "18°C–30°C"
+    },
+    "medicinalUses": false,
+    "marketDemand": "Extremely popular for gift and decor purposes",
+    "providerName": "Nature's Nest",
+    "image": "https://i.postimg.cc/example15.png"
   },
   {
     "plantId": 30,
     "plantName": "Coleus",
+    "scientificName": "Coleus scutellarioides",
     "category": "Indoor",
+    "originCountry": "Southeast Asia",
     "price": 11.6,
+    "regionalPriceBDT": 1000,
     "rating": 4.3,
     "availableStock": 17,
     "careLevel": "Moderate",
     "description": "Colorful foliage plant suitable for partial shade.",
-    "image": "https://i.postimg.cc/example16.png",
-    "providerName": "Leaf & Root"
-  },
-  {
-    "plantId": 31,
-    "plantName": "Peperomia",
-    "category": "Indoor",
-    "price": 13.99,
-    "rating": 4.4,
-    "availableStock": 16,
-    "careLevel": "Easy",
-    "description": "Compact, stylish houseplant ideal for desks or shelves.",
-    "image": "https://i.postimg.cc/example17.png",
-    "providerName": "UrbanGreen Studio"
-  },
-  {
-    "plantId": 32,
-    "plantName": "Schefflera",
-    "category": "Tropical",
-    "price": 19.8,
-    "rating": 4.5,
-    "availableStock": 13,
-    "careLevel": "Moderate",
-    "description": "Also known as the umbrella plant, lush and vibrant.",
-    "image": "https://i.postimg.cc/example18.png",
-    "providerName": "Plantify"
-  },
-  {
-    "plantId": 33,
-    "plantName": "Tradescantia",
-    "category": "Indoor",
-    "price": 12.75,
-    "rating": 4.6,
-    "availableStock": 20,
-    "careLevel": "Easy",
-    "description": "A trailing plant with colorful purple-green foliage.",
-    "image": "https://i.postimg.cc/example19.png",
-    "providerName": "GreenScape"
-  },
-  {
-    "plantId": 34,
-    "plantName": "Aglaonema",
-    "category": "Indoor",
-    "price": 21.0,
-    "rating": 4.7,
-    "availableStock": 11,
-    "careLevel": "Easy",
-    "description": "Colorful foliage and adaptable to low light.",
-    "image": "https://i.postimg.cc/example20.png",
-    "providerName": "Nature's Nest"
-  },
-  {
-    "plantId": 35,
-    "plantName": "Cordyline",
-    "category": "Tropical",
-    "price": 23.9,
-    "rating": 4.2,
-    "availableStock": 9,
-    "careLevel": "Moderate",
-    "description": "Adds exotic flair with its bold leaf colors.",
-    "image": "https://i.postimg.cc/example21.png",
-    "providerName": "Leaf & Root"
-  },
-  {
-    "plantId": 36,
-    "plantName": "Hoya",
-    "category": "Indoor",
-    "price": 18.6,
-    "rating": 4.5,
-    "availableStock": 14,
-    "careLevel": "Easy",
-    "description": "Wax plant with unique flowers and trailing vines.",
-    "image": "https://i.postimg.cc/example22.png",
-    "providerName": "UrbanGreen Studio"
-  },
-  {
-    "plantId": 37,
-    "plantName": "African Violet",
-    "category": "Flowering",
-    "price": 15.2,
-    "rating": 4.6,
-    "availableStock": 12,
-    "careLevel": "Moderate",
-    "description": "Compact plant with soft flowers in various colors.",
-    "image": "https://i.postimg.cc/example23.png",
-    "providerName": "Plantify"
+    "uses": ["Decorative foliage plant", "Balcony and shaded garden decor"],
+    "growthConditions": {
+      "light": "Partial sunlight or shade",
+      "water": "Keep soil evenly moist",
+      "temperature": "18°C–28°C"
+    },
+    "medicinalUses": false,
+    "marketDemand": "High for balcony gardens",
+    "providerName": "Leaf & Root",
+    "image": "https://i.postimg.cc/example16.png"
   }
 ]

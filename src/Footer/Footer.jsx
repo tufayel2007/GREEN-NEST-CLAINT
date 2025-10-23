@@ -1,5 +1,7 @@
 import React from "react";
 
+import logoIMG from "../assets/logo.jpg";
+
 import {
   Facebook,
   Twitter,
@@ -25,7 +27,12 @@ const Footer = () => {
     },
     {
       title: "Courses",
-      links: ["HTML & Tailwind CSS", "JavaScript", "React", "Routing"],
+      links: [
+        "Sustains life",
+        "Maintains biodiversity:",
+        "Pollution",
+        "Loss of biodiversity",
+      ],
     },
   ];
 
@@ -42,8 +49,10 @@ const Footer = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="pb-8 border-b border-[#3c3e59] flex flex-col md:flex-row justify-between items-start">
           <div className="flex items-center mb-6 md:mb-0">
-            <img src={"caming"} className="h-8 w-6" />
-            <span className="text-2xl text-fuchsia-900 font-bold">HERO.IO</span>
+            <img src={logoIMG} className="h-8 w-6" />
+            <span className="text-2xl text-fuchsia-900 font-bold">
+              GreenNest{" "}
+            </span>
           </div>
 
           <div className="flex space-x-3 mb-6 md:mb-0">
@@ -95,7 +104,7 @@ const Footer = () => {
                 type="submit"
                 className="w-full text-1xl font-bold p-3 rounded-md bg-[#c7c1da] text-gray-900 font-semibold hover:bg-[#aba5c7] transition-colors"
               >
-                H<span className="text-orange-600">ER</span>O.IO
+                Green<span className="text-orange-600"> Ne</span>st
                 <br />
                 👉🏼
                 <span className="text-green-500">follow</span>

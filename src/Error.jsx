@@ -32,12 +32,11 @@ const Error = () => {
           The page you are looking for is not available.
         </p>
 
-        {/* <Link to="/apps">
+        <Link to="/profile">
           <button className="flex items-center space-x-2 bg-purple-600 hover:bg-purple-700 text-white font-semibold py-3 px-8 rounded-lg shadow-lg transition-all duration-300 transform hover:scale-105">
-            <Home className="w-5 h-5" />
             <span>Go Back!</span>
           </button>
-        </Link> */}
+        </Link>
 
         <div className="mt-12 space-y-2">
           <div className="w-10 h-0.5 bg-gray-300 mx-auto"></div>

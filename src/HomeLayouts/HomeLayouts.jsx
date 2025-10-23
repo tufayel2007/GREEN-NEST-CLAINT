@@ -1,7 +1,9 @@
 import React from "react";
 import Navbar from "../Navbar";
 import { Outlet } from "react-router";
-import Footer from "../Foter/Footer";
+
+import Login from "../Componaneas/Login";
+import Footer from "../Footer/Footer";
 
 const HomeLayouts = () => {
   return (
