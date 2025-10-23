@@ -60,3 +60,53 @@ Each plant object contains:
   "providerName": "UrbanGreen Studio"
 }
 ```
+
+🛠️ Technologies Used
+
+React + Vite ⚡
+
+React Router DOM
+
+Firebase Authentication
+
+Tailwind CSS
+
+Framer Motion / Swiper.js
+
+Lucide / React Icons
+
+LocalStorage (for mock user data)
+🔐 Authentication System
+🟩 Login Page
+
+Email & Password fields
+
+Forgot Password link
+
+Login button
+
+Social Login (Google)
+
+Redirects user to Home/Profile on success
+
+Error handling for invalid credentials
+
+🟨 Signup Page
+
+Name, Email, Photo URL, Password fields
+
+Password Validation:
+
+Must contain Uppercase, Lowercase, and ≥6 characters
+
+Google Sign-Up Option
+
+Redirects user to Home on success
+
+Error messages shown within form
+
+🟦 Forgot Password Page
+
+Enter email → Sends Gmail reset link
+
+Shows success / error message via toast
