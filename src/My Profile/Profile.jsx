@@ -1,5 +1,5 @@
 import React from "react";
-import logoIMG from "../assets/logo.jpg";
+import logoIMG from "../assets/image.png";
 
 const Profile = () => {
   const [user, setUser] = React.useState(null);
