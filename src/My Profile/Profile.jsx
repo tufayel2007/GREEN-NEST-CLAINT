@@ -22,48 +22,30 @@ import {
   ExternalLink,
 } from "lucide-react";
 
-const Spinner = () => (
-  <div className="flex items-center justify-center min-h-screen bg-gray-50 dark:bg-gray-900">
-    <div className="w-12 h-12 border-4 border-green-500 border-dashed rounded-full animate-spin"></div>
-  </div>
-);
-
 const FloatingInput = ({ label, type = "text", ...props }) => (
   <div className="relative z-0 w-full mb-6 group">
     {type === "textarea" ? (
       <textarea
         {...props}
         placeholder=" "
-        rows={3}
-        className="block py-2.5 px-0 w-full text-gray-900 bg-transparent border-0 border-b-2 
-        border-gray-300 appearance-none dark:text-gray-100 dark:border-gray-600 
-        dark:focus:border-green-400 focus:outline-none focus:ring-0 
-        focus:border-green-600 peer resize-none"
+        rows={type === "textarea" ? 3 : undefined}
+        className="block py-2.5 px-0 w-full text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none dark:text-gray-100 dark:border-gray-600 dark:focus:border-green-400 focus:outline-none focus:ring-0 focus:border-green-600 peer resize-none"
       />
     ) : (
       <input
         {...props}
         type={type}
         placeholder=" "
-        className="block py-2.5 px-0 w-full text-gray-900 bg-transparent border-0 border-b-2 
-        border-gray-300 appearance-none dark:text-gray-100 dark:border-gray-600 
-        dark:focus:border-green-400 focus:outline-none focus:ring-0 
-        focus:border-green-600 peer"
+        className="block py-2.5 px-0 w-full text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none dark:text-gray-100 dark:border-gray-600 dark:focus:border-green-400 focus:outline-none focus:ring-0 focus:border-green-600 peer"
       />
     )}
-    <label
-      className="absolute text-gray-500 dark:text-gray-400 duration-300 transform 
-      -translate-y-6 scale-75 top-3 -z-10 origin-[0] 
-      peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 
-      peer-focus:scale-75 peer-focus:-translate-y-6"
-    >
+    <label className="absolute text-gray-500 dark:text-gray-400 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">
       {label}
     </label>
   </div>
 );
 
 const Profile = () => {
-  const [loading, setLoading] = useState(true);
   const [user, setUser] = useState(null);
   const [isEditing, setIsEditing] = useState(false);
   const [previewCoverImage, setPreviewCoverImage] = useState(null);
@@ -86,36 +68,23 @@ const Profile = () => {
   });
 
   useEffect(() => {
-    setLoading(true);
-    setTimeout(() => {
-      const loggedInUser = JSON.parse(localStorage.getItem("loggedInUser"));
-      if (loggedInUser) {
-        const defaultPhoto =
-          loggedInUser.photoURL || loggedInUser.avatarURL || logoIMG;
+    const loggedInUser = JSON.parse(localStorage.getItem("loggedInUser"));
+    if (loggedInUser) {
+      const defaultPhoto =
+        loggedInUser.photoURL || loggedInUser.avatarURL || logoIMG;
 
-        setUser(loggedInUser);
-        setFormData({
-          ...formData,
-          ...loggedInUser,
-          avatarURL: loggedInUser.avatarURL || defaultPhoto,
-          photoURL: loggedInUser.photoURL || defaultPhoto,
-        });
-        setPreviewCoverImage(loggedInUser.photoURL || defaultPhoto);
-      }
-      setLoading(false);
-    }, 1200);
+      setUser(loggedInUser);
+
+      setFormData({
+        ...formData,
+        ...loggedInUser,
+        avatarURL: loggedInUser.avatarURL || defaultPhoto,
+        photoURL: loggedInUser.photoURL || defaultPhoto,
+      });
+
+      setPreviewCoverImage(loggedInUser.photoURL || defaultPhoto);
+    }
   }, []);
-
-  if (loading) {
-    return <Spinner />;
-  }
-
-  if (!user)
-    return (
-      <div className="p-10 text-center text-xl text-gray-700 bg-gray-50 min-h-screen dark:bg-gray-900 dark:text-gray-300">
-        Please login first.
-      </div>
-    );
 
   const handleChange = (e) =>
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -167,6 +136,7 @@ const Profile = () => {
 
   const handleCancel = () => {
     setFormData({ ...user });
+
     setPreviewCoverImage(user.photoURL || logoIMG);
     setIsEditing(false);
     toast("Changes discarded", { icon: "⚠️" });
@@ -181,6 +151,55 @@ const Profile = () => {
       fieldsToCheck.length) *
       100
   );
+
+  if (!user)
+    return (
+      <div className="p-10 text-center text-xl text-gray-700 bg-gray-50 min-h-screen dark:bg-gray-900 dark:text-gray-300">
+        Please login first.
+      </div>
+    );
+
+  const DetailListItem = ({ icon: Icon, title, value }) => {
+    if (!value) return null;
+    let displayValue = value;
+
+    if (title === "Last Updated" && value) {
+      displayValue = new Date(value).toLocaleDateString("en-US", {
+        year: "numeric",
+        month: "short",
+        day: "numeric",
+      });
+    }
+
+    if (title === "Website") {
+      const url = value.startsWith("http") ? value : `https://${value}`;
+      displayValue = (
+        <a
+          href={url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-green-600 hover:text-green-500 underline flex items-center group/link"
+        >
+          {value}
+          <ExternalLink className="w-4 h-4 ml-2 text-green-500 opacity-0 group-hover/link:opacity-100 transition-opacity" />
+        </a>
+      );
+    }
+
+    return (
+      <div className="flex items-start space-x-4 border-b border-green-100 py-3 px-2 rounded-lg dark:border-green-800">
+        <Icon className="w-5 h-5 flex-shrink-0 text-green-700 mt-1 dark:text-green-400" />
+        <div className="flex-grow min-w-0">
+          <p className="text-sm font-medium text-gray-500 dark:text-gray-400">
+            {title}
+          </p>
+          <p className="text-lg font-semibold text-gray-800 break-words dark:text-gray-100">
+            {displayValue}
+          </p>
+        </div>
+      </div>
+    );
+  };
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-50 p-4 transition-colors duration-500 dark:bg-gray-900">

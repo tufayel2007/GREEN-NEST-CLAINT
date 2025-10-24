@@ -34,7 +34,7 @@ const allPersonalitiesData = [
   {
     name: "Marie Curie",
     image:
-      "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Marie_Curie_%281867-1934%29_-_Nobel_Prize_in_Physics_1903.jpg/1200px-Marie_Curie_%281867-1934%29_-_Nobel_Prize_in_Physics_1903.jpg",
+      "https://geniuses.club/public/storage/016/120/013/090/360_360_6071f816d3054.jpg",
     location: "Poland/France",
     famousFor:
       "Pioneering research on radioactivity; first woman to win a Nobel Prize.",

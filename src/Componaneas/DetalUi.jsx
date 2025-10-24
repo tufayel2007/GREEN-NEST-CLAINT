@@ -1,4 +1,3 @@
-// src/Componaneas/DetalUi.jsx
 import React from "react";
 import { useLoaderData } from "react-router-dom";
 import { IoMdSunny } from "react-icons/io";
@@ -6,7 +5,6 @@ import { FaHandHoldingWater } from "react-icons/fa";
 import { CiTempHigh } from "react-icons/ci";
 import { StarIcon } from "lucide-react";
 
-// ছোট হেল্পার কম্পোনেন্ট — কন্ডিশন পিল
 const ConditionPill = ({ icon, label, value }) => (
   <div className="flex flex-col items-center p-2 rounded-lg bg-white shadow-sm w-1/3">
     {icon}
@@ -24,7 +22,7 @@ const BookingForm = ({ plantName }) => {
     e.preventDefault();
 
     if (!name || !email) {
-      alert("অনুগ্রহ করে আপনার নাম ও ইমেইল দিন।");
+      alert("Please provide a valid email.");
       return;
     }
 
@@ -63,7 +61,7 @@ const BookingForm = ({ plantName }) => {
           type="submit"
           className="w-full bg-teal-600 text-white py-3 rounded-xl font-bold text-lg shadow-lg hover:bg-teal-700 transition-all"
         >
-          Book Now (বুক করুন)
+          Book Now
         </button>
       </form>
 
@@ -103,7 +101,6 @@ const DetalUi = () => {
           hover:shadow-gray-400/70
         "
       >
-        {/* 🌿 Left Side - Image */}
         <div className="lg:w-1/2 p-4 flex flex-col justify-between">
           <div className="relative overflow-hidden rounded-2xl h-80 lg:h-full">
             <img

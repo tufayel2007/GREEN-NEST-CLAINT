@@ -32,7 +32,7 @@ const Home = () => {
   const handleViewDetails = (plantId) => {
     const loggedInUser = JSON.parse(localStorage.getItem("loggedInUser"));
     if (!loggedInUser) {
-      alert("Please login to see details.");
+      alert("Please login to see details.🚀");
       navigate("/login");
     } else {
       navigate(`/DetalUi/${plantId}`);

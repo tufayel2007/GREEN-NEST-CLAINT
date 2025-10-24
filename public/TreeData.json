@@ -319,7 +319,7 @@
     "medicinalUses": false,
     "marketDemand": "High among home gardeners",
     "providerName": "Leaf & Root",
-    "image": "https://i.postimg.cc/example3.png"
+    "image": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcQ0BIWUIMO33WPOKb-BFWyD6LeCxhgfbMKRXL1_Rc-ss0VYqrXX_cle38jkG8bwguYcdwX9elLl4OULSwomBL4c5wWulz-UFI7k-DNIjQ"
   },
   {
     "plantId": 14,
@@ -561,7 +561,7 @@
     "medicinalUses": true,
     "marketDemand": "High among chefs and herbalists",
     "providerName": "GreenScape",
-    "image": "https://i.postimg.cc/example9.png"
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRGouEKoZ9Dnr7fxUE_FwHBZ7AouLqiJJiZBg&s"
   },
   {
     "plantId": 24,
@@ -588,7 +588,7 @@
     "medicinalUses": true,
     "marketDemand": "High in wellness and spa industries",
     "providerName": "Nature's Nest",
-    "image": "https://i.postimg.cc/example10.png"
+    "image": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcSgWCBaATwag6HhCY08BiUHtC0erkbdpB5tWqD9RembRkMu5lSZG5fx6EVL5lQ-_JHwywqkD-DGf3NYHG1RlSGyj9EkIikE4W8DvYIn7g0"
   },
   {
     "plantId": 25,
@@ -611,7 +611,7 @@
     "medicinalUses": true,
     "marketDemand": "Moderate among succulent lovers",
     "providerName": "Leaf & Root",
-    "image": "https://i.postimg.cc/example11.png"
+    "image": "https://txmg.org/hendersonmg/files/2023/03/Kalanchoe-Red-Orange-1.jpg"
   },
   {
     "plantId": 26,
@@ -634,7 +634,7 @@
     "medicinalUses": false,
     "marketDemand": "High decorative flower plant demand",
     "providerName": "UrbanGreen Studio",
-    "image": "https://i.postimg.cc/example12.png"
+    "image": "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcTj0PvvrRswZjy1nwBxQ3Ed0dEaPiDPbuMjlwnR45Pzj7q4kgZ4TG_qWfEXqGUULBOYX4JP3A5st6q7mQB81wKMJ4NjilynkJ1a-9pDRso"
   },
   {
     "plantId": 27,
@@ -657,7 +657,7 @@
     "medicinalUses": false,
     "marketDemand": "High in minimalistic decor trend",
     "providerName": "Plantify",
-    "image": "https://i.postimg.cc/example13.png"
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQf1s63dFvrRWrYKN1ULKqgdfBhNUUeRmXckQ&s"
   },
   {
     "plantId": 28,
@@ -680,7 +680,7 @@
     "medicinalUses": false,
     "marketDemand": "Medium, mostly for unique foliage collectors",
     "providerName": "GreenScape",
-    "image": "https://i.postimg.cc/example14.png"
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTKWoR5HcraeHeZXNWQQMqsuQ5cFSoRN7s6kg&s"
   },
   {
     "plantId": 29,
@@ -707,7 +707,7 @@
     "medicinalUses": false,
     "marketDemand": "Extremely popular for gift and decor purposes",
     "providerName": "Nature's Nest",
-    "image": "https://i.postimg.cc/example15.png"
+    "image": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcRvAndf2HyHpiCJj_Bl5jorTbYGNIW5mQYRVJokYTajELMOTvsuec87Ml1YQKDk3CKVZO35LKkOqTxEq_xUC5YPnMRq686Q39uVKiBe0g"
   },
   {
     "plantId": 30,
@@ -730,46 +730,6 @@
     "medicinalUses": false,
     "marketDemand": "High for balcony gardens",
     "providerName": "Leaf & Root",
-    "image": "https://i.postimg.cc/example16.png"
-  },
-  {
-    "namekn": "Leonardo DiCaprio",
-    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Leonardo_DiCaprio_66ème_Festival_de_Venise.jpg/440px-Leonardo_DiCaprio_66ème_Festival_de_Venise.jpg",
-    "location": "USA"
-  },
-  {
-    "namekn": "Greta Thunberg",
-    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Greta_Thunberg_%2834725664600%29.jpg/440px-Greta_Thunberg_%2834725664600%29.jpg",
-    "location": "Sweden"
-  },
-  {
-    "namekn": "Shailene Woodley",
-    "imagekn": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Shailene_Woodley_2019.jpg/440px-Shailene_Woodley_2019.jpg",
-    "locationkn": "USA"
-  },
-  {
-    "namekn": "Emma Watson",
-    "imagekn": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Emma_Watson_2013.jpg/440px-Emma_Watson_2013.jpg",
-    "locationkn": "UK"
-  },
-  {
-    "namekn": "Mark Ruffalo",
-    "imagekn": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Mark_Ruffalo_2017.jpg/440px-Mark_Ruffalo_2017.jpg",
-    "locationkn": "USA"
-  },
-  {
-    "namekn": "Gisele Bündchen",
-    "imagekn": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Gisele_Bündchen_2015.jpg/440px-Gisele_Bündchen_2015.jpg",
-    "locationkn": "Brazil"
-  },
-  {
-    "namekn": "Alicia Silverstone",
-    "imagekn": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Alicia_Silverstone_2010.jpg/440px-Alicia_Silverstone_2010.jpg",
-    "locationkn": "USA"
-  },
-  {
-    "namekn": "Ian Somerhalder",
-    "imagekn": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Ian_Somerhalder_2012.jpg/440px-Ian_Somerhalder_2012.jpg",
-    "locationkn": "USA"
+    "image": "https://gardenerspath.com/wp-content/uploads/2024/12/How-to-Grow-Coleus-Indoors-Feature.jpg"
   }
 ]

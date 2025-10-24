@@ -67,7 +67,7 @@ const Login = () => {
       navigate("/profile");
     } catch (error) {
       console.error(error);
-      alert(" Social login failed. Check console for details.");
+      alert(" Social login failed.");
     }
   };
 
@@ -136,16 +136,10 @@ const Login = () => {
             >
               <FcGoogle />
             </button>
-            <button
-              onClick={() => handleSocialLogin("github")}
-              className="bg-white border-4 border-white p-2 rounded-full w-10 h-10 grid place-content-center shadow-lg shadow-blue-300/50 hover:scale-125 active:scale-90"
-            >
+            <button className="bg-white border-4 border-white p-2 rounded-full w-10 h-10 grid place-content-center shadow-lg shadow-blue-300/50 hover:scale-125 active:scale-90">
               <FaSquareGithub />
             </button>
-            <button
-              onClick={() => handleSocialLogin("apple")}
-              className="bg-orange-300 border-4 border-white p-2 rounded-full w-10 h-10 grid place-content-center shadow-lg shadow-blue-300/50 hover:scale-125 active:scale-90"
-            >
+            <button className="bg-orange-300 border-4 border-white p-2 rounded-full w-10 h-10 grid place-content-center shadow-lg shadow-blue-300/50 hover:scale-125 active:scale-90">
               <FaApple />
             </button>
           </div>
