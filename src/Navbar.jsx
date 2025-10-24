@@ -1,7 +1,7 @@
 import React from "react";
 
 import { NavLink, useNavigate } from "react-router-dom";
-import logoIMG from "./assets/image.png";
+import logoIMG from "./assets/ProfileLOgo.png";
 import { FaUserCircle } from "react-icons/fa";
 
 const Navbar = () => {
@@ -84,12 +84,10 @@ const Navbar = () => {
             tabIndex={0}
             className="menu menu-sm dropdown-content mt-3 z-[1] p-2 shadow bg-base-100 rounded-box w-52"
           >
-            {/* Links rendered in mobile menu */}
             {links}
           </ul>
         </div>
 
-        {/* --- LOGO/BRAND (Always Visible) --- */}
         <div className="flex items-center gap-2 ml-2">
           <img
             className="w-8 h-8 rounded-full object-cover"
@@ -105,12 +103,10 @@ const Navbar = () => {
         </div>
       </div>
 
-      {/* 2. Desktop Menu / Navbar Center (Hidden on small screens) */}
       <div className="navbar-center hidden lg:flex">
         <ul className="menu menu-horizontal px-1">{links}</ul>
       </div>
 
-      {/* 3. User Controls / Navbar End */}
       <div className="navbar-end flex items-center gap-2">
         {!user && (
           <NavLink to="/register" className="btn btn-primary btn-sm sm:btn-md">

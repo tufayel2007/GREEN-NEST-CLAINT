@@ -15,7 +15,6 @@ const ConditionPill = ({ icon, label, value }) => (
   </div>
 );
 
-// বুকিং ফর্ম (যেটা আগের মতোই থাকবে)
 const BookingForm = ({ plantName }) => {
   const [name, setName] = React.useState("");
   const [email, setEmail] = React.useState("");
@@ -70,19 +69,16 @@ const BookingForm = ({ plantName }) => {
 
       {isSuccess && (
         <div className="fixed bottom-5 right-5 z-50 p-4 bg-green-600 text-white rounded-xl shadow-2xl">
-          <p className="font-bold">✅ বুকিং সফল হয়েছে!</p>
-          <p className="text-sm mt-1">আমরা শীঘ্রই আপনার সাথে যোগাযোগ করবো।</p>
+          <p className="font-bold">Booking is successful!</p>
+          <p className="text-sm mt-1">We will contact you soon.</p>
         </div>
       )}
     </div>
   );
 };
 
-// ----------------------------
-// 🔹 মূল কম্পোনেন্ট
-// ----------------------------
 const DetalUi = () => {
-  const plant = useLoaderData(); // ← ডাটা রাউটার থেকে আসবে
+  const plant = useLoaderData();
 
   const renderStars = (rating) => {
     const fullStars = Math.floor(rating);
@@ -126,7 +122,6 @@ const DetalUi = () => {
           </div>
         </div>
 
-        {/* 🌿 Right Side - Details */}
         <div className="lg:w-1/2 p-6 md:p-10 lg:p-8 flex flex-col justify-between overflow-y-auto">
           <div>
             <h1 className="text-3xl sm:text-4xl font-extrabold text-gray-900 mb-1">
@@ -136,7 +131,6 @@ const DetalUi = () => {
               {plant.scientificName}
             </p>
 
-            {/* ⭐ Price & Rating */}
             <div className="flex items-center justify-between border-b pb-3 mb-4">
               <span className="text-4xl font-black text-teal-700">
                 ${plant.price.toFixed(2)}
@@ -152,12 +146,10 @@ const DetalUi = () => {
               </div>
             </div>
 
-            {/* 📖 Description */}
             <p className="text-gray-700 mb-4 text-sm leading-relaxed">
               {plant.description}
             </p>
 
-            {/* 🪴 Info Cards */}
             <div className="grid grid-cols-2 gap-4 mb-6">
               <div className="p-3 bg-teal-50 rounded-lg border border-teal-200">
                 <p className="text-xs font-bold text-teal-700 uppercase">
@@ -177,7 +169,6 @@ const DetalUi = () => {
               </div>
             </div>
 
-            {/* 🌤 Growth Conditions */}
             <h3 className="text-lg font-bold text-gray-800 mb-2 mt-4 border-t pt-4">
               Growth Conditions
             </h3>
@@ -200,7 +191,6 @@ const DetalUi = () => {
             </div>
           </div>
 
-          {/* 🌿 Booking Form */}
           <BookingForm plantName={plant.plantName} />
         </div>
       </div>

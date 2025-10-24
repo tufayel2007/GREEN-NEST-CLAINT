@@ -23,7 +23,6 @@ const Plants = () => {
     }
   };
 
-  // Safely filter plants
   const filteredPlants = plants.filter((plant) =>
     plant?.plantName?.toLowerCase().includes(searchTerm?.toLowerCase() || "")
   );

@@ -1,158 +1,65 @@
 import React, { useState } from "react";
 import { useLoaderData, useNavigate } from "react-router-dom";
-import Login from "../Componaneas/Swiper";
-import { SwatchBook } from "lucide-react";
-import { Swiper, SwiperSlide } from "swiper/react";
-import "swiper/css";
+import SwiperComponent from "./SwiperComponent/SwiperComponent";
 
-const renderStars = (rating) => "★".repeat(Math.round(rating));
+import { ShoppingCart, Star, Leaf, AlertTriangle } from "lucide-react";
+
+const renderStars = (rating) =>
+  "★".repeat(Math.round(rating)) + "☆".repeat(5 - Math.round(rating));
 
 const Home = () => {
-  const plantData = useLoaderData();
+  const plantData = useLoaderData() || [];
+
   const [selectedPlant, setSelectedPlant] = useState(null);
-  const [addedPlant, setAddedPlant] = useState(null);
+  const [addedPlantName, setAddedPlantName] = useState(null);
   const navigate = useNavigate();
 
   const handleAddToCart = (plant) => {
-    alert(`✅ "${plant.plantName}" Cards is adeedd!`);
-    setAddedPlant(plant);
+    setAddedPlantName(plant.plantName);
+
+    setTimeout(() => setAddedPlantName(null), 3000);
   };
 
   const handleViewDetails = (plantId) => {
     const loggedInUser = JSON.parse(localStorage.getItem("loggedInUser"));
     if (!loggedInUser) {
-      alert("!Please login to see details.");
+      alert("Please login to see details.");
       navigate("/login");
     } else {
       navigate(`/DetalUi/${plantId}`);
     }
   };
-  const plantDataz = [
-    {
-      name: "Leonardo DiCaprio",
-      image:
-        "https://assets.vogue.com/photos/5891292a736d5f2410e36c7b/master/pass/leonardo-dicaprio-five-things.jpg",
-      location: "USA",
-    },
-    {
-      name: "Greta Thunberg",
-      image:
-        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTdyMfpm68LIUDN0AWdA8fDBSfOCZ4FJYaRAg&s",
-      location: "Sweden",
-    },
-    {
-      name: "Shailene Woodley",
-      image:
-        "https://www.shutterstock.com/image-photo/environmental-engineers-inspect-water-qualitybring-260nw-2312861171.jpg",
-      location: "USA",
-    },
-    {
-      name: "Emma Watson",
-      image:
-        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSOYuylY2PFq_44oF0CXC46GoVkaJfbVGjH_A&s",
-      location: "UK",
-    },
-    {
-      name: "Greta Thunberg",
-      image:
-        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTdyMfpm68LIUDN0AWdA8fDBSfOCZ4FJYaRAg&s",
-      location: "Sweden",
-    },
-    {
-      name: "Shailene Woodley",
-      image:
-        "https://www.shutterstock.com/image-photo/environmental-engineers-inspect-water-qualitybring-260nw-2312861171.jpg",
-      location: "USA",
-    },
-    {
-      name: "Emma Watson",
-      image:
-        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSOYuylY2PFq_44oF0CXC46GoVkaJfbVGjH_A&s",
-      location: "UK",
-    },
-  ];
 
   return (
-    <div className="p-6">
-      <div>
-        <Swiper
-          // --- Mobile First Settings (Default) ---
-          // On mobile, show 1.2 slides to hint at more content
-          slidesPerView={1.2}
-          spaceBetween={15} // Adjusted space for smaller screens
-          // --- Responsive Breakpoints ---
-          // Use 'breakpoints' object to define behavior at different screen sizes
-          breakpoints={{
-            // 768px and up (Tailwind's 'md' breakpoint)
-            768: {
-              slidesPerView: 3,
-              spaceBetween: 30, // Increase space a bit for tablets
-            },
-            // 1024px and up (Tailwind's 'lg' breakpoint)
-            1024: {
-              slidesPerView: 5, // Original desktop view
-              spaceBetween: 20,
-            },
-          }}
-          grabCursor={true}
-          aria-label="Plant Collection Carousel"
-        >
-          {plantDataz.map((plant, index) => (
-            <SwiperSlide key={index} className="group">
-              <div className="bg-white rounded-3xl shadow-2xl overflow-hidden transform transition-all duration-500 hover:scale-[1.03] cursor-pointer">
-                <div className="relative h-64 overflow-hidden">
-                  <img
-                    src={plant.image}
-                    alt={plant.name}
-                    className="w-full h-full object-cover transition-all duration-500 group-hover:filter group-hover:grayscale-0 group-hover:saturate-150 filter grayscale-[10%]"
-                  />
-
-                  <div className="absolute inset-0 bg-black/20 transition-all duration-300 group-hover:bg-black/10"></div>
-                  <div className="absolute bottom-0 left-0 w-full p-4 transform translate-y-0 transition-transform duration-500 group-hover:-translate-y-1">
-                    <h3 className="text-white text-xl font-extrabold tracking-wide drop-shadow-lg leading-tight">
-                      {plant.name}
-                    </h3>
-                    <p className="text-lime-200 text-sm font-medium opacity-90">
-                      {plant.location}
-                    </p>
-                  </div>
-
-                  <div className="absolute top-3 right-3 bg-green-500 text-white text-xs font-bold px-3 py-1 rounded-full opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                    View
-                  </div>
-                </div>
-              </div>
-            </SwiperSlide>
-          ))}
-        </Swiper>
-      </div>
-      <div>
-        <h2 className="text-6xl font-bold text-center text-green-700 mb-8 mt-20">
-          🌿 Our Indoor Plants Collection
-        </h2>
-      </div>
-      {/* Add to Cart মেসেজ */}
-      {addedPlant && (
-        <div className="bg-green-100 border border-green-400 text-green-800 p-4 rounded-xl mb-6 shadow-md">
-          <h3 className="font-bold text-lg">
-            {addedPlant.plantName} cards add
-          </h3>
-          <p className="text-sm text-gray-700">{addedPlant.description}</p>
+    <div className="p-4 md:p-8 max-w-7xl mx-auto">
+      {addedPlantName && (
+        <div className="fixed top-5 right-5 z-50 p-4 bg-green-600 text-white rounded-lg shadow-2xl transition-opacity duration-300 animate-slideInRight">
+          <p className="flex items-center font-semibold">
+            <ShoppingCart className="w-5 h-5 mr-2" />"{addedPlantName}
+            Successfully added to cart!
+          </p>
         </div>
       )}
 
-      {/* Image Modal */}
+      <div className="mb-16">
+        <SwiperComponent />
+      </div>
+
+      <h2 className="text-5xl font-extrabold text-center text-gray-800 mb-12 mt-12">
+        🪴 Our Indoor <span className="text-green-600">Plant Collection</span>
+      </h2>
+
       {selectedPlant && (
         <div
-          className="fixed inset-0 bg-black/70 flex items-center justify-center z-50"
+          className="fixed inset-0 bg-black/75 flex items-center justify-center z-50 p-4"
           onClick={() => setSelectedPlant(null)}
         >
           <div
-            className="bg-white rounded-2xl p-5 max-w-lg w-full mx-4 shadow-2xl relative"
+            className="bg-white rounded-3xl p-6 max-w-lg w-full shadow-2xl relative transform transition-all duration-300 scale-100"
             onClick={(e) => e.stopPropagation()}
           >
             <button
-              className="absolute top-2 right-2 text-gray-600 hover:text-red-500 text-2xl"
+              className="absolute top-4 right-4 text-gray-600 hover:text-red-600 p-2 rounded-full bg-gray-100 transition-colors"
               onClick={() => setSelectedPlant(null)}
             >
               ✕
@@ -160,21 +67,22 @@ const Home = () => {
             <img
               src={selectedPlant.image}
               alt={selectedPlant.plantName}
-              className="w-full h-auto rounded-xl mb-4"
+              className="w-full h-80 object-cover rounded-xl mb-4 shadow-lg"
             />
-            <h2 className="text-2xl font-bold text-gray-900 mb-2">
+            <h2 className="text-3xl font-bold text-gray-900 mb-2">
               {selectedPlant.plantName}
             </h2>
-            <p className="text-gray-700 mb-2">{selectedPlant.description}</p>
-            <p className="font-semibold text-green-700 text-lg">
-              Price: ${selectedPlant.price?.toFixed(2) ?? "N/A"}
+            <p className="text-gray-700 mb-2 italic">
+              {selectedPlant.description}
+            </p>
+            <p className="font-extrabold text-green-700 text-2xl mt-4">
+              ${selectedPlant.price?.toFixed(2) ?? "N/A"}
             </p>
           </div>
         </div>
       )}
 
-      {/* Plant Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-8">
         {plantData.map((plantItem, index) => {
           const {
             plantName,
@@ -189,10 +97,15 @@ const Home = () => {
             plantId,
           } = plantItem;
 
+          const isLowStock = availableStock < 5;
+          const stockClass = isLowStock
+            ? "border-red-400 hover:ring-red-200"
+            : "border-gray-200 hover:ring-green-200";
+
           return (
             <div
               key={index}
-              className="bg-white rounded-2xl overflow-hidden shadow-2xl transition-transform duration-300 hover:scale-[1.02] max-w-sm mx-auto border border-gray-100"
+              className={`bg-white rounded-3xl overflow-hidden shadow-xl transition-all duration-300 hover:scale-[1.03] border-4 ${stockClass} hover:ring-8`}
             >
               <div
                 className="relative h-64 overflow-hidden cursor-pointer"
@@ -201,21 +114,27 @@ const Home = () => {
                 <img
                   src={image}
                   alt={plantName}
-                  className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+                  className="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
                   onError={(e) => {
                     e.target.onerror = null;
                     e.target.src =
-                      "https://placehold.co/400x400/86efac/333333?text=Plant+Image";
+                      "https://placehold.co/400x400/86efac/333333?text=Image+Not+Found";
                   }}
                 />
-                <span className="absolute top-3 right-3 bg-green-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow-md uppercase tracking-wider">
+
+                <span className="absolute top-3 left-3 bg-gray-900 text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg uppercase tracking-wider">
                   {category}
                 </span>
+                {isLowStock && (
+                  <span className="absolute top-3 right-3 bg-red-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg flex items-center">
+                    <AlertTriangle className="w-3 h-3 mr-1" /> Low Stock!
+                  </span>
+                )}
               </div>
 
-              <div className="p-5">
+              <div className="p-6">
                 <div className="flex justify-between items-start mb-3">
-                  <h2 className="text-2xl font-extrabold text-gray-900 leading-snug">
+                  <h2 className="text-2xl font-extrabold text-gray-900 leading-tight">
                     {plantName}
                   </h2>
                   <p className="text-3xl font-black text-green-700 ml-4">
@@ -223,47 +142,40 @@ const Home = () => {
                   </p>
                 </div>
 
-                <p className="text-sm text-gray-600 mb-4 line-clamp-2">
+                <div className="flex items-center mb-4 text-sm">
+                  <span className="text-yellow-500 text-lg mr-2">
+                    {renderStars(rating)}
+                  </span>
+                  <span className="font-semibold text-gray-700">
+                    {rating} ({availableStock} in Stock)
+                  </span>
+                </div>
+
+                <p className="text-sm text-gray-600 mb-5 line-clamp-3 min-h-[48px]">
                   {description}
                 </p>
 
-                <div className="grid grid-cols-2 gap-3 text-sm mb-5 border-t border-b py-3 border-gray-100">
-                  <div className="flex items-center space-x-2">
-                    <span className="text-yellow-500">
-                      {renderStars(rating)}
-                    </span>
-                    <span className="font-semibold text-gray-700">
-                      {rating}
-                    </span>
-                  </div>
-                  <div className="flex items-center space-x-1">
-                    <span className="font-medium text-gray-700">
-                      {careLevel}
-                    </span>
-                  </div>
-                  <div className="flex items-center space-x-1">
-                    <span className="font-medium text-gray-700">
-                      {availableStock} in Stock
-                    </span>
-                  </div>
-                  <div className="flex items-center space-x-1">
-                    <span className="font-medium text-gray-700">
-                      {providerName}
-                    </span>
-                  </div>
+                <div className="flex justify-between text-xs text-gray-500 border-t pt-3 mt-3">
+                  <span className="flex items-center font-medium">
+                    <Leaf className="w-4 h-4 mr-1 text-green-500" /> Care:{" "}
+                    {careLevel}
+                  </span>
+                  <span className="flex items-center font-medium">
+                    Provider: {providerName}
+                  </span>
                 </div>
 
-                <div className="flex flex-wrap gap-3 justify-center">
+                <div className="flex flex-col sm:flex-row gap-3 justify-between mt-5">
                   <button
                     onClick={() => handleAddToCart(plantItem)}
-                    className="bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-6 rounded-full transition-colors duration-200 shadow-lg shadow-green-500/50"
+                    className="flex-1 bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-4 rounded-xl transition-colors duration-200 shadow-md shadow-green-600/50"
                   >
-                    Add to Cart
+                    <ShoppingCart className="w-5 h-5 inline mr-2" /> Add to Cart
                   </button>
 
                   <button
                     onClick={() => handleViewDetails(plantId)}
-                    className="bg-blue-500 hover:bg-blue-600 text-white font-bold py-3 px-6 rounded-full shadow-lg"
+                    className="flex-1 bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-3 px-4 rounded-xl shadow-md"
                   >
                     View Details
                   </button>

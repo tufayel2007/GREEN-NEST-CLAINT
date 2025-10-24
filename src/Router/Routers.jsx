@@ -1,4 +1,3 @@
-// src/Routers/Routers.jsx
 import React from "react";
 import { createBrowserRouter } from "react-router-dom";
 import HomeLayouts from "../HomeLayouts/HomeLayouts";
@@ -29,10 +28,8 @@ const detalUiLoader = async ({ params }) => {
   }
   const data = await res.json();
 
-  // plantId প্যারাম পাওয়া যাবে params থেকে
   const plantId = params.plantId;
 
-  // ফিল্টার করা ডাটা
   const filteredPlant = data.find((p) => p.plantId.toString() === plantId);
 
   if (!filteredPlant) {
