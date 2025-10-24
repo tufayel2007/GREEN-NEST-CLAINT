@@ -109,7 +109,6 @@ const Login = () => {
             </button>
           </div>
 
-          {/* Forgot Password */}
           <span className="block mt-2 ml-2.5">
             <Link to="/forgot-password">
               {" "}
@@ -119,7 +118,6 @@ const Login = () => {
             </Link>
           </span>
 
-          {/* Login Button */}
           <input
             type="submit"
             value="Login"
@@ -127,7 +125,6 @@ const Login = () => {
           />
         </form>
 
-        {/* Social Login */}
         <div className="mt-6">
           <span className="block text-center text-xs text-gray-400">
             Or login with
@@ -158,7 +155,9 @@ const Login = () => {
           <p>
             No account?{" "}
             <Link to="/register">
-              <span className="font-bold text-red-600 underline">Register</span>
+              <span className="font-bold text-blue-600 underline">
+                Register
+              </span>
             </Link>
           </p>
         </span>

@@ -47,7 +47,6 @@ const Footer = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="pb-8 border-b border-[#3c3e59] flex flex-col md:flex-row justify-between items-start">
           <div className="flex items-center mb-6 md:mb-0">
-            {/* <img src={logoIMG} className="h-8 w-6" /> */}
             <span className="text-2xl text-fuchsia-900 font-bold">
               GreenNest{" "}
             </span>

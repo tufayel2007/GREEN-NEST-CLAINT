@@ -23,13 +23,13 @@ const Register = () => {
     e.preventDefault();
 
     if (formData.password !== formData.confirmPassword) {
-      alert(" Passwords do not match!");
+      alert("Passwords do not match!");
       return;
     }
 
     const users = JSON.parse(localStorage.getItem("users")) || [];
     if (users.some((user) => user.email === formData.email)) {
-      alert(" Email already registered!");
+      alert("Email already registered!");
       return;
     }
 
@@ -38,21 +38,24 @@ const Register = () => {
     localStorage.setItem("users", JSON.stringify(users));
     localStorage.setItem("loggedInUser", JSON.stringify(newUser));
 
-    alert(" Registration Successful!");
+    alert("Registration Successful!");
     navigate("/profile");
   };
 
   const inputClasses =
-    "w-full bg-teal-500/80 text-white placeholder-white py-3 px-4 rounded-xl shadow-inner shadow-black/20 focus:ring-2 focus:ring-white focus:outline-none transition-all duration-300 font-medium tracking-wide";
+    "w-full bg-white/20 text-white placeholder-white py-3 px-4 rounded-xl border border-white/50 focus:border-white focus:ring-2 focus:ring-white/50 focus:outline-none transition-all duration-300 font-medium tracking-wide shadow-inner shadow-black/10";
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-4 bg-blue-900">
-      <div className="relative max-w-sm w-full bg-white bg-opacity-30 backdrop-blur-md rounded-[30px] p-6 sm:p-8 shadow-2xl shadow-black/50 border border-white/50">
-        <div className="text-center font-extrabold text-2xl text-blue-900 tracking-widest uppercase mb-6">
+    <div className="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-indigo-800 to-purple-900 relative overflow-hidden">
+      <div className="absolute top-10 left-10 w-96 h-96 bg-pink-500 rounded-full mix-blend-multiply filter blur-3xl opacity-50 animate-blob"></div>
+      <div className="absolute bottom-10 right-10 w-80 h-80 bg-blue-500 rounded-full mix-blend-multiply filter blur-3xl opacity-50 animate-blob animation-delay-2000"></div>
+
+      <div className="relative max-w-sm w-full bg-white/10 backdrop-blur-xl rounded-[30px] p-8 sm:p-10 border border-white/30 shadow-2xl shadow-black/40 z-10">
+        <div className="text-center font-extrabold text-3xl text-white tracking-widest uppercase mb-8 drop-shadow-lg">
           Register
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} className="space-y-5">
           <input
             required
             className={inputClasses}
@@ -62,15 +65,16 @@ const Register = () => {
             onChange={handleChange}
             value={formData.fullName}
           />
+
           <input
-            required
             className={inputClasses}
             type="text"
             name="photoURL"
-            placeholder="Photo URL"
+            placeholder="Photo URL (Optional)"
             onChange={handleChange}
             value={formData.photoURL}
           />
+
           <input
             required
             className={inputClasses}
@@ -90,11 +94,13 @@ const Register = () => {
               placeholder="Password"
               onChange={handleChange}
               value={formData.password}
+              minLength={6}
             />
             <button
               type="button"
               onClick={() => setShowPassword(!showPassword)}
-              className="absolute right-4 top-1/2 -translate-y-1/2 text-white hover:text-gray-200"
+              className="absolute right-4 top-1/2 -translate-y-1/2 text-white/80 hover:text-white transition-colors"
+              aria-label={showPassword ? "Hide password" : "Show password"}
             >
               {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
             </button>
@@ -109,11 +115,17 @@ const Register = () => {
               placeholder="Confirm Password"
               onChange={handleChange}
               value={formData.confirmPassword}
+              minLength={6}
             />
             <button
               type="button"
               onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-              className="absolute right-4 top-1/2 -translate-y-1/2 text-white hover:text-gray-200"
+              className="absolute right-4 top-1/2 -translate-y-1/2 text-white/80 hover:text-white transition-colors"
+              aria-label={
+                showConfirmPassword
+                  ? "Hide confirm password"
+                  : "Show confirm password"
+              }
             >
               {showConfirmPassword ? <EyeOff size={20} /> : <Eye size={20} />}
             </button>
@@ -121,14 +133,17 @@ const Register = () => {
 
           <button
             type="submit"
-            className="w-full bg-teal-600 hover:bg-teal-700 text-white rounded-full font-bold py-2 px-8 shadow-xl transition-transform duration-200 hover:scale-[1.05] active:scale-[0.95]"
+            className="w-full bg-gradient-to-r from-teal-400 to-cyan-500 text-white font-extrabold py-3 rounded-full shadow-2xl shadow-black/30 transition-transform duration-300 hover:scale-[1.02] active:scale-[0.98] mt-6 uppercase tracking-wider"
           >
-            Submit
+            Register Now
           </button>
 
-          <p className="text-center text-black mt-4">
+          <p className="text-center text-white/90 mt-6">
             Already have an account?{" "}
-            <Link to="/login" className="text-red-800 font-bold ml-1">
+            <Link
+              to="/login"
+              className="text-yellow-300 font-bold hover:text-yellow-400 transition-colors ml-1 underline underline-offset-4"
+            >
               Login
             </Link>
           </p>

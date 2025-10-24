@@ -1,22 +1,31 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useLoaderData, useNavigate } from "react-router-dom";
 import SwiperComponent from "./SwiperComponent/SwiperComponent";
-
 import { ShoppingCart, Star, Leaf, AlertTriangle } from "lucide-react";
 
 const renderStars = (rating) =>
   "★".repeat(Math.round(rating)) + "☆".repeat(5 - Math.round(rating));
 
 const Home = () => {
-  const plantData = useLoaderData() || [];
-
+  const loaderData = useLoaderData();
+  const [plantData, setPlantData] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [selectedPlant, setSelectedPlant] = useState(null);
   const [addedPlantName, setAddedPlantName] = useState(null);
   const navigate = useNavigate();
 
+  useEffect(() => {
+    setLoading(true);
+    if (loaderData) {
+      setTimeout(() => {
+        setPlantData(loaderData);
+        setLoading(false);
+      }, 1000);
+    }
+  }, [loaderData]);
+
   const handleAddToCart = (plant) => {
     setAddedPlantName(plant.plantName);
-
     setTimeout(() => setAddedPlantName(null), 3000);
   };
 
@@ -30,12 +39,23 @@ const Home = () => {
     }
   };
 
+  if (loading) {
+    return (
+      <div className="flex flex-col justify-center items-center min-h-screen bg-green-50">
+        <div className="w-16 h-16 border-4 border-green-500 border-t-transparent rounded-full animate-spin"></div>
+        <p className="mt-4 text-green-700 text-lg font-semibold">
+          Loading Home...
+        </p>
+      </div>
+    );
+  }
+
   return (
     <div className="p-4 md:p-8 max-w-7xl mx-auto">
       {addedPlantName && (
         <div className="fixed top-5 right-5 z-50 p-4 bg-green-600 text-white rounded-lg shadow-2xl transition-opacity duration-300 animate-slideInRight">
           <p className="flex items-center font-semibold">
-            <ShoppingCart className="w-5 h-5 mr-2" />"{addedPlantName}
+            <ShoppingCart className="w-5 h-5 mr-2" />"{addedPlantName}"
             Successfully added to cart!
           </p>
         </div>

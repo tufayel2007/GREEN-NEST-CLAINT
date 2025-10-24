@@ -3,14 +3,22 @@ import { useNavigate } from "react-router-dom";
 
 const Plants = () => {
   const [plants, setPlants] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState("");
   const navigate = useNavigate();
 
   useEffect(() => {
+    setLoading(true);
     fetch("/TreeData.json")
       .then((res) => res.json())
-      .then((data) => setPlants(data))
-      .catch((err) => console.error("Error loading plant data:", err));
+      .then((data) => {
+        setPlants(data);
+        setLoading(false);
+      })
+      .catch((err) => {
+        console.error("Error loading plant data:", err);
+        setLoading(false);
+      });
   }, []);
 
   const handleViewDetails = (plantId) => {
@@ -27,6 +35,17 @@ const Plants = () => {
     plant?.plantName?.toLowerCase().includes(searchTerm?.toLowerCase() || "")
   );
 
+  const Loader = () => (
+    <div className="flex flex-col justify-center items-center min-h-screen bg-green-50">
+      <div className="w-16 h-16 border-4 border-green-400 border-t-transparent rounded-full animate-spin"></div>
+      <p className="mt-4 text-green-700 text-lg font-semibold">
+        Loading plants...
+      </p>
+    </div>
+  );
+
+  if (loading) return <Loader />;
+
   return (
     <div className="bg-green-50 min-h-screen py-10 px-4">
       <h2 className="text-3xl font-bold text-center text-green-700 mb-8">
@@ -34,11 +53,11 @@ const Plants = () => {
       </h2>
 
       <div className="flex justify-center items-center mb-8">
-        <label className="label">
-          <div className="shortcut">⌘k</div>
+        <label className="label flex flex-col sm:flex-row items-center gap-3">
+          <div className="shortcut font-bold text-green-700 text-xl">G⭐N</div>
           <input
             type="text"
-            className="search_bar"
+            className="search_bar border border-green-300 rounded-lg px-4 py-2 outline-none focus:ring-2 focus:ring-green-400"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Search for something..."
