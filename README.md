@@ -10,14 +10,14 @@
 
 This project aims to achieve the following core objectives:
 
-- ✅ **Responsive Design:** Build a visually appealing, calming, and minimalistic user interface using Tailwind CSS that is fully responsive across all devices.
-- ✅ **Secure Authentication:** Implement robust user authentication using **Firebase**, covering:
-  - Email/Password Signup and Login.
-  - Google Social Sign-In.
-  - Password Reset functionality.
-- ✅ **Dynamic Data Handling:** Fetch all plant data dynamically from a **local `plants.json` file** to structure the store section.
-- ✅ **Protected Routing:** Utilize **React Router DOM** to create secure, **Protected Routes** that restrict access to sensitive pages (like user profiles and service booking details) to authenticated users only.
-- ✅ **SPA Architecture:** Maintain a seamless user experience characteristic of a single-page application.
+- **Responsive Design:** Build a visually appealing, calming, and minimalistic user interface using Tailwind CSS that is fully responsive across all devices.
+- **Secure Authentication:** Implement robust user authentication using **Firebase**, covering:
+- Email/Password Signup and Login.
+- Google Social Sign-In.
+- Password Reset functionality.
+- **Dynamic Data Handling:** Fetch all plant data dynamically from a **local `plants.json` file** to structure the store section.
+- **Protected Routing:** Utilize **React Router DOM** to create secure, **Protected Routes** that restrict access to sensitive pages (like user profiles and service booking details) to authenticated users only.
+- **SPA Architecture:** Maintain a seamless user experience characteristic of a single-page application.
 
 ---
 
@@ -67,15 +67,30 @@ The store data is fetched from a local JSON file, structured as follows:
   {
     "plantId": 1,
     "plantName": "Snake Plant",
+    "scientificName": "Sansevieria trifasciata",
     "category": "Air Purifier",
-    "price": 18,
+    "originCountry": "West Africa",
+    "price": 18.0,
+    "regionalPriceBDT": 1600,
     "rating": 4.8,
     "availableStock": 10,
     "careLevel": "Easy",
     "description": "A hardy plant that purifies indoor air and thrives in low light.",
-    "image": "[https://i.postimg.cc/example1.png](https://i.postimg.cc/example1.png)",
-    "providerName": "UrbanGreen Studio"
-  }
-  // ... minimum 5 more plant entries
+    "uses": [
+      "Air purification (removes toxins like formaldehyde)",
+      "Ornamental indoor decoration",
+      "Used in traditional medicine for minor skin issues"
+    ],
+    "growthConditions": {
+      "light": "Low to medium indirect light",
+      "water": "Once every 2 weeks",
+      "temperature": "15°C–30°C"
+    },
+    "medicinalUses": true,
+    "marketDemand": "High urban indoor demand",
+    "providerName": "UrbanGreen Studio",
+    "image": "https://images.squarespace-cdn.com/content/v1/54fbb611e4b0d7c1e151d22a/1610074066643-OP8HDJUWUH8T5MHN879K/Snake+Plant.jpg?format=1000w"
+  },
+  "and others"
 ]
 ```
