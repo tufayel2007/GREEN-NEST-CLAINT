@@ -1,4 +1,3 @@
-/* eslint-disable no-unused-vars */
 import React, { useState, useEffect } from "react";
 import logoIMG from "../assets/ProfileLOgo.png";
 import toast, { Toaster } from "react-hot-toast";
@@ -20,6 +19,7 @@ import {
   Link,
   Clock,
   ExternalLink,
+  Loader2,
 } from "lucide-react";
 
 const FloatingInput = ({ label, type = "text", ...props }) => (
@@ -45,8 +45,18 @@ const FloatingInput = ({ label, type = "text", ...props }) => (
   </div>
 );
 
+const LoadingSpinner = () => (
+  <div className="flex flex-col items-center justify-center p-10 min-h-screen text-green-600 dark:text-green-400">
+    <Loader2 className="w-12 h-12 animate-spin mb-4" />
+    <p className="text-xl font-medium dark:text-gray-300">
+      Loading profile data...
+    </p>
+  </div>
+);
+
 const Profile = () => {
   const [user, setUser] = useState(null);
+  const [isLoading, setIsLoading] = useState(true);
   const [isEditing, setIsEditing] = useState(false);
   const [previewCoverImage, setPreviewCoverImage] = useState(null);
 
@@ -68,22 +78,28 @@ const Profile = () => {
   });
 
   useEffect(() => {
-    const loggedInUser = JSON.parse(localStorage.getItem("loggedInUser"));
-    if (loggedInUser) {
-      const defaultPhoto =
-        loggedInUser.photoURL || loggedInUser.avatarURL || logoIMG;
+    const timer = setTimeout(() => {
+      const loggedInUser = JSON.parse(localStorage.getItem("loggedInUser"));
+      if (loggedInUser) {
+        const defaultPhoto =
+          loggedInUser.photoURL || loggedInUser.avatarURL || logoIMG;
 
-      setUser(loggedInUser);
+        setUser(loggedInUser);
 
-      setFormData({
-        ...formData,
-        ...loggedInUser,
-        avatarURL: loggedInUser.avatarURL || defaultPhoto,
-        photoURL: loggedInUser.photoURL || defaultPhoto,
-      });
+        setFormData({
+          ...formData,
+          ...loggedInUser,
+          avatarURL: loggedInUser.avatarURL || defaultPhoto,
+          photoURL: loggedInUser.photoURL || defaultPhoto,
+        });
 
-      setPreviewCoverImage(loggedInUser.photoURL || defaultPhoto);
-    }
+        setPreviewCoverImage(loggedInUser.photoURL || defaultPhoto);
+      }
+
+      setIsLoading(false);
+    }, 2000);
+
+    return () => clearTimeout(timer);
   }, []);
 
   const handleChange = (e) =>
@@ -139,6 +155,7 @@ const Profile = () => {
 
     setPreviewCoverImage(user.photoURL || logoIMG);
     setIsEditing(false);
+    /* eslint-disable no-unused-vars */
     toast("Changes discarded", { icon: "⚠️" });
   };
 
@@ -151,6 +168,14 @@ const Profile = () => {
       fieldsToCheck.length) *
       100
   );
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-gray-50 p-4 dark:bg-gray-900 w-full">
+        <LoadingSpinner />
+      </div>
+    );
+  }
 
   if (!user)
     return (

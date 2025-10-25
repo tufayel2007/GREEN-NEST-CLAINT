@@ -228,7 +228,6 @@ const SwiperComponent = () => {
                 </div>
               </div>
 
-              {/* সংক্ষিপ্ত বিবরণ */}
               <div className="p-4 bg-white">
                 <p className="text-gray-600 text-sm leading-snug min-h-[40px]">
                   {person.famousFor.substring(0, 90) +

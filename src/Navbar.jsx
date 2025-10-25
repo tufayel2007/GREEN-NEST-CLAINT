@@ -109,7 +109,10 @@ const Navbar = () => {
 
       <div className="navbar-end flex items-center gap-2">
         {!user && (
-          <NavLink to="/register" className="btn btn-primary btn-sm sm:btn-md">
+          <NavLink
+            to="/register"
+            className="btn btn-sm sm:btn-md font-bold text-white bg-gradient-to-r from-blue-500 to-cyan-500"
+          >
             Register
           </NavLink>
         )}

@@ -19,7 +19,6 @@ const Register = () => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
 
-    // Validate password whenever it changes
     if (name === "password") {
       const errors = validatePassword(value);
       setPasswordErrors(errors);
@@ -27,30 +26,29 @@ const Register = () => {
   };
 
   /**
-   * Validates the password against several requirements.
-   * @param {string} password - The password string to validate.
-   * @returns {string[]} An array of strings describing unmet requirements.
+   
+   * @param {string} password 
+   * @returns {string[]} 
    */
   const validatePassword = (password) => {
     const errors = [];
 
-    // 1. Minimum 6 characters
     if (password.length < 6) {
       errors.push("Minimum 6 characters required.");
     }
-    // 2. At least one uppercase letter (Capital Letter)
+
     if (!/[A-Z]/.test(password)) {
       errors.push("At least one uppercase letter required.");
     }
-    // 3. At least one lowercase letter (Small Letter)
+
     if (!/[a-z]/.test(password)) {
       errors.push("At least one lowercase letter required.");
     }
-    // 4. At least one number
+
     if (!/[0-9]/.test(password)) {
       errors.push("At least one number required.");
     }
-    // 5. At least one special character
+
     if (!/[!@#$%^&*(),.?":{}|<>]/.test(password)) {
       errors.push("At least one special character required.");
     }
@@ -61,7 +59,6 @@ const Register = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    // 1. Validate Password Requirements
     const validationErrors = validatePassword(formData.password);
     if (validationErrors.length > 0) {
       alert(
@@ -70,26 +67,22 @@ const Register = () => {
       return;
     }
 
-    // 2. Check if passwords match
     if (formData.password !== formData.confirmPassword) {
       alert("Passwords do not match!");
       return;
     }
 
-    // 3. Check for existing user
     const users = JSON.parse(localStorage.getItem("users")) || [];
     if (users.some((user) => user.email === formData.email)) {
       alert("Email already registered!");
       return;
     }
 
-    // 4. Registration successful: save user and navigate
     const newUser = {
       fullName: formData.fullName,
       email: formData.email,
-      // Store a simple hash/masking of the password for this example,
-      // but in a real app, use a proper hashing library (e.g., bcrypt) on the server.
-      password: formData.password, // For local storage demo simplicity
+
+      password: formData.password,
       photoURL: formData.photoURL,
     };
     users.push(newUser);
@@ -100,7 +93,6 @@ const Register = () => {
     navigate("/profile");
   };
 
-  // The CSS classes for input fields
   const inputClasses =
     "w-full bg-white/20 text-white placeholder-white py-3 px-4 rounded-xl border border-white/50 focus:border-white focus:ring-2 focus:ring-white/50 focus:outline-none transition-all duration-300 font-medium tracking-wide shadow-inner shadow-black/10";
 
@@ -144,7 +136,6 @@ const Register = () => {
             value={formData.email}
           />
 
-          {/* Password Field */}
           <div className="relative">
             <input
               required
@@ -166,7 +157,6 @@ const Register = () => {
             </button>
           </div>
 
-          {/* Password Requirements Feedback */}
           {formData.password.length > 0 && (
             <ul className="text-sm text-red-300 space-y-1 pl-4">
               {passwordErrors.map((error, index) => (
@@ -182,7 +172,6 @@ const Register = () => {
             </ul>
           )}
 
-          {/* Confirm Password Field */}
           <div className="relative">
             <input
               required
@@ -208,7 +197,6 @@ const Register = () => {
             </button>
           </div>
 
-          {/* Password Match Feedback */}
           {formData.confirmPassword.length > 0 &&
             formData.password.length > 0 && (
               <p
@@ -220,7 +208,7 @@ const Register = () => {
               >
                 {formData.password === formData.confirmPassword
                   ? "Passwords match! 👍"
-                  : "Passwords do not match. ❌"}
+                  : "Passwords do not match."}
               </p>
             )}
 
