@@ -94,3 +94,12 @@ The store data is fetched from a local JSON file, structured as follows:
   "and others"
 ]
 ```
+
+Detail,Information
+Name,[Tufayel Ahmed ]
+Role,Front-End Developer / React Specialist
+Email,[ta07092007@gmail.come ]
+
+GitHub,[https://github.com/]
+
+GreenNest: Your Indoor Oasis. Shop, Care, Thrive.
