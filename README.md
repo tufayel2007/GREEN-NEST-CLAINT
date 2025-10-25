@@ -2,19 +2,36 @@
 
 ## 🌱 Overview
 
-**GreenNest** is a modern single-page web application built for indoor plant enthusiasts.  
-Users can explore plant care guides, purchase plants, and even book expert consultations —  
-making their homes greener, healthier, and more peaceful.
+**GreenNest** is a modern, responsive Single Page Application (SPA) designed for indoor plant enthusiasts. It serves as a comprehensive platform where users can **explore plant care guides**, browse and **purchase indoor plants**, and **book expert consultation services**. Our goal is to make homes greener, healthier, and more peaceful by connecting users with the plants and knowledge they need.
 
 ---
 
 ## 🎯 Project Goals
 
-✅ Build a responsive, visually appealing plant care & store platform.  
-✅ Implement secure **Firebase Authentication** (Signup, Login, Google Sign-In, Forgot Password).  
-✅ Fetch plant data dynamically from a **local JSON file**.  
-✅ Create **Protected Routes** for service details and user profiles.  
-✅ Maintain a calming and minimalistic user interface (SPA).
+This project aims to achieve the following core objectives:
+
+- ✅ **Responsive Design:** Build a visually appealing, calming, and minimalistic user interface using Tailwind CSS that is fully responsive across all devices.
+- ✅ **Secure Authentication:** Implement robust user authentication using **Firebase**, covering:
+  - Email/Password Signup and Login.
+  - Google Social Sign-In.
+  - Password Reset functionality.
+- ✅ **Dynamic Data Handling:** Fetch all plant data dynamically from a **local `plants.json` file** to structure the store section.
+- ✅ **Protected Routing:** Utilize **React Router DOM** to create secure, **Protected Routes** that restrict access to sensitive pages (like user profiles and service booking details) to authenticated users only.
+- ✅ **SPA Architecture:** Maintain a seamless user experience characteristic of a single-page application.
+
+---
+
+## 🛠️ Technologies Used
+
+| Category           | Technology                        | Purpose                                                                               |
+| :----------------- | :-------------------------------- | :------------------------------------------------------------------------------------ |
+| **Frontend**       | **React** + **Vite**              | Fast development environment and core UI library.                                     |
+| **Styling**        | **Tailwind CSS**                  | Utility-first CSS framework for rapid, responsive styling.                            |
+| **Routing**        | **React Router DOM**              | Managing application routing and protected paths.                                     |
+| **Authentication** | **Firebase**                      | Backend-as-a-Service for user authentication.                                         |
+| **Animations**     | **Framer Motion** / **Swiper.js** | Handling animations, transitions, and potentially carousels (e.g., in the Home page). |
+| **Icons**          | **Lucide** / **React Icons**      | Modern, clean vector icons for UI elements.                                           |
+| **Data**           | **Local JSON** + **LocalStorage** | Source of plant data and mock storage for session/user data.                          |
 
 ---
 
@@ -22,91 +39,43 @@ making their homes greener, healthier, and more peaceful.
 
 ### 1. 🧭 Layout Structure
 
+The application follows a consistent layout with persistent navigation elements:
+
 #### 🔹 Navbar
 
-- **Logo:** GreenNest
-- **Navigation Links:** Home | Plants | My Profile
-- **Conditional Rendering:**
-  - Logged in → User Avatar + Dropdown (Profile, Logout)
-  - Logged out → Login / Register Buttons
+- **Logo:** Displays "GreenNest" with a leaf icon (e.g., `Leaf` from Lucide).
+- **Navigation:** Features primary links: `Home`, `Plants`, and `My Profile`.
+- **Conditional Rendering (Auth):**
+  - **Logged In:** Shows the **User Avatar** and a **Dropdown Menu** containing links to `Profile` and a `Logout` button.
+  - **Logged Out:** Displays clear `Login` and `Register` buttons.
 
 #### 🔹 Footer
 
-- Quick Links: About | Contact | Privacy Policy
-- Social Media Icons: Instagram, Facebook, Pinterest
-- `© 2025 GreenNest. All rights reserved.`
-
-🪴 **Navbar and Footer remain visible on all routes.**
+- **Visibility:** Visible on all routes.
+- **Quick Links:** Includes `About`, `Contact`, and `Privacy Policy`.
+- **Socials:** Links to Instagram, Facebook, and Pinterest.
+- **Copyright:** `© 2025 GreenNest. All rights reserved.`
 
 ---
 
-### 2. 🌿 JSON Data Setup
+### 2. 🌿 Data Structure: `src/data/plants.json`
 
-A local `plants.json` file with at least **6 indoor plants**.
-
-Each plant object contains:
+The store data is fetched from a local JSON file, structured as follows:
 
 ```json
-{
-  "plantId": 1,
-  "plantName": "Snake Plant",
-  "category": "Air Purifier",
-  "price": 18,
-  "rating": 4.8,
-  "availableStock": 10,
-  "careLevel": "Easy",
-  "description": "A hardy plant that purifies indoor air and thrives in low light.",
-  "image": "https://i.postimg.cc/example1.png",
-  "providerName": "UrbanGreen Studio"
-}
+[
+  {
+    "plantId": 1,
+    "plantName": "Snake Plant",
+    "category": "Air Purifier",
+    "price": 18,
+    "rating": 4.8,
+    "availableStock": 10,
+    "careLevel": "Easy",
+    "description": "A hardy plant that purifies indoor air and thrives in low light.",
+    "image": "[https://i.postimg.cc/example1.png](https://i.postimg.cc/example1.png)",
+    "providerName": "UrbanGreen Studio"
+  }
+  // ... minimum 5 more plant entries
+]
 ```
-
-🛠️ Technologies Used
-
-React + Vite ⚡
-
-React Router DOM
-
-Firebase Authentication
-
-Tailwind CSS
-
-Framer Motion / Swiper.js
-
-Lucide / React Icons
-
-LocalStorage (for mock user data)
-🔐 Authentication System
-🟩 Login Page
-
-Email & Password fields
-
-Forgot Password link
-
-Login button
-
-Social Login (Google)
-
-Redirects user to Home/Profile on success
-
-Error handling for invalid credentials
-
-🟨 Signup Page
-
-Name, Email, Photo URL, Password fields
-
-Password Validation:
-
-Must contain Uppercase, Lowercase, and ≥6 characters
-
-Google Sign-Up Option
-
-Redirects user to Home on success
-
-Error messages shown within form
-
-🟦 Forgot Password Page
-
-Enter email → Sends Gmail reset link
-
-Shows success / error message via toast
