@@ -71,7 +71,9 @@ const Login = () => {
   };
 
   const handleUnavailableService = (serviceName) => {
-    alert(`${serviceName} login is currently unavailable.`);
+    alert(` Thank you for your interest in logging in 😍.
+This ${serviceName} service is not currently available in our project, 
+We hope to have this service available soon.`);
   };
 
   const inputClasses =
