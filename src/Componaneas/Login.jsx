@@ -4,14 +4,9 @@ import { FcGoogle } from "react-icons/fc";
 import { FaApple } from "react-icons/fa";
 import { FaSquareGithub } from "react-icons/fa6";
 import { Eye, EyeOff } from "lucide-react";
+import { toast } from "react-toastify";
 
-import {
-  getAuth,
-  signInWithPopup,
-  GoogleAuthProvider,
-  GithubAuthProvider,
-  OAuthProvider,
-} from "firebase/auth";
+import { getAuth, signInWithPopup, GoogleAuthProvider } from "firebase/auth";
 import { app } from "../FirebasseConfig";
 
 const Login = () => {
@@ -19,6 +14,12 @@ const Login = () => {
   const [email, setEmail] = React.useState("");
   const [password, setPassword] = React.useState("");
   const [showPassword, setShowPassword] = React.useState(false);
+  const [loading, setLoading] = React.useState(false);
+
+  React.useEffect(() => {
+    const user = JSON.parse(localStorage.getItem("loggedInUser"));
+    if (user) navigate("/profile");
+  }, [navigate]);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -28,7 +29,7 @@ const Login = () => {
     );
 
     if (!user) {
-      alert("Invalid email or password!");
+      toast.error(" Invalid email or password!", { position: "top-center" });
       return;
     }
 
@@ -38,21 +39,16 @@ const Login = () => {
       isSocial: false,
     };
     localStorage.setItem("loggedInUser", JSON.stringify(loggedInUser));
-    alert("✅ Login Successful!");
+    toast.success("Login Successful!", { position: "top-center" });
     navigate("/profile");
   };
 
-  const handleSocialLogin = async (providerName) => {
+  const handleSocialLogin = async () => {
     const auth = getAuth(app);
-    let provider;
-
-    if (providerName === "google") provider = new GoogleAuthProvider();
-    else if (providerName === "github") provider = new GithubAuthProvider();
-    else if (providerName === "apple")
-      provider = new OAuthProvider("apple.com");
-    else return;
+    const provider = new GoogleAuthProvider();
 
     try {
+      setLoading(true);
       const result = await signInWithPopup(auth, provider);
 
       const socialUser = {
@@ -63,12 +59,18 @@ const Login = () => {
       };
 
       localStorage.setItem("loggedInUser", JSON.stringify(socialUser));
-      alert(" Social Login Successful!");
+      toast.success(" Google login successful!", { position: "top-center" });
       navigate("/profile");
     } catch (error) {
       console.error(error);
-      alert(" Social login failed.");
+      toast.error(" Google login failed.", { position: "top-center" });
+    } finally {
+      setLoading(false);
     }
+  };
+
+  const handleUnavailableService = (serviceName) => {
+    alert(`${serviceName} login is currently unavailable.`);
   };
 
   const inputClasses =
@@ -109,20 +111,22 @@ const Login = () => {
             </button>
           </div>
 
-          <span className="block mt-2 ml-2.5">
-            <Link to="/forgot-password">
-              {" "}
-              <a className="text-xs text-blue-600 hover:underline">
-                Forgot Password?
-              </a>
+          <div className="mt-2 ml-2.5">
+            <Link
+              to="/forgot-password"
+              className="text-xs text-blue-600 hover:underline"
+            >
+              Forgot Password?
             </Link>
-          </span>
+          </div>
 
-          <input
+          <button
             type="submit"
-            value="Login"
-            className="block w-full font-bold bg-gradient-to-r from-blue-500 to-cyan-500 text-white py-3.5 my-5 mx-auto rounded-xl shadow-xl shadow-blue-300/70 border-none cursor-pointer transition-all duration-200 ease-in-out hover:scale-[1.03] active:scale-[0.95]"
-          />
+            disabled={loading}
+            className="block w-full font-bold bg-gradient-to-r from-blue-500 to-cyan-500 text-white py-3.5 my-5 mx-auto rounded-xl shadow-xl shadow-blue-300/70 border-none cursor-pointer transition-all duration-200 ease-in-out hover:scale-[1.03] active:scale-[0.95] disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            {loading ? "Loading..." : "Login"}
+          </button>
         </form>
 
         <div className="mt-6">
@@ -131,30 +135,32 @@ const Login = () => {
           </span>
           <div className="flex justify-center gap-4 mt-1.5">
             <button
-              onClick={() => handleSocialLogin("google")}
+              onClick={handleSocialLogin}
               className="bg-gray-800 border-4 border-white p-2 rounded-full w-10 h-10 grid place-content-center shadow-lg shadow-blue-300/50 hover:scale-125 active:scale-90"
             >
               <FcGoogle />
             </button>
-            <button className="bg-white border-4 border-white p-2 rounded-full w-10 h-10 grid place-content-center shadow-lg shadow-blue-300/50 hover:scale-125 active:scale-90">
+            <button
+              onClick={() => handleUnavailableService("GitHub")}
+              className="bg-white border-4 border-white p-2 rounded-full w-10 h-10 grid place-content-center shadow-lg shadow-blue-300/50 hover:scale-125 active:scale-90"
+            >
               <FaSquareGithub />
             </button>
-            <button className="bg-orange-300 border-4 border-white p-2 rounded-full w-10 h-10 grid place-content-center shadow-lg shadow-blue-300/50 hover:scale-125 active:scale-90">
+            <button
+              onClick={() => handleUnavailableService("Apple")}
+              className="bg-orange-300 border-4 border-white p-2 rounded-full w-10 h-10 grid place-content-center shadow-lg shadow-blue-300/50 hover:scale-125 active:scale-90"
+            >
               <FaApple />
             </button>
           </div>
         </div>
 
-        <span className="block text-center mt-4">
-          <p>
-            No account?{" "}
-            <Link to="/register">
-              <span className="font-bold text-blue-600 underline">
-                Register
-              </span>
-            </Link>
-          </p>
-        </span>
+        <div className="text-center mt-4">
+          No account?{" "}
+          <Link to="/register" className="font-bold text-blue-600 underline">
+            Register
+          </Link>
+        </div>
       </div>
     </div>
   );
