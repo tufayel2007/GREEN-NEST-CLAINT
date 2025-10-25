@@ -4,7 +4,8 @@ import { FcGoogle } from "react-icons/fc";
 import { FaApple } from "react-icons/fa";
 import { FaSquareGithub } from "react-icons/fa6";
 import { Eye, EyeOff } from "lucide-react";
-import { toast } from "react-toastify";
+import { toast, ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 import { getAuth, signInWithPopup, GoogleAuthProvider } from "firebase/auth";
 import { app } from "../FirebasseConfig";
@@ -39,11 +40,11 @@ const Login = () => {
       isSocial: false,
     };
     localStorage.setItem("loggedInUser", JSON.stringify(loggedInUser));
-    toast.success("Login Successful!", { position: "top-center" });
+    toast.success("✅ Login Successful!", { position: "top-center" });
     navigate("/profile");
   };
 
-  const handleSocialLogin = async () => {
+  const handleGoogleLogin = async () => {
     const auth = getAuth(app);
     const provider = new GoogleAuthProvider();
 
@@ -78,6 +79,7 @@ const Login = () => {
 
   return (
     <div className="min-h-screen flex items-center justify-center p-4 bg-gray-100">
+      <ToastContainer />
       <div className="max-w-sm w-full bg-white bg-gradient-to-b from-white to-gray-50 rounded-[40px] p-8 border-4 border-white shadow-2xl shadow-blue-300/60 m-4">
         <div className="text-center font-black text-3xl text-blue-500">
           Login
@@ -135,7 +137,7 @@ const Login = () => {
           </span>
           <div className="flex justify-center gap-4 mt-1.5">
             <button
-              onClick={handleSocialLogin}
+              onClick={handleGoogleLogin}
               className="bg-gray-800 border-4 border-white p-2 rounded-full w-10 h-10 grid place-content-center shadow-lg shadow-blue-300/50 hover:scale-125 active:scale-90"
             >
               <FcGoogle />
