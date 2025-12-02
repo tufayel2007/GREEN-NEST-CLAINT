@@ -10,7 +10,6 @@ import QRCode from "qrcode";
 import saveAs from "file-saver";
 import {
   Mail,
-  User,
   Leaf,
   Briefcase,
   Facebook,
@@ -26,167 +25,22 @@ import {
   Link,
   Clock,
   ExternalLink,
-  Loader2,
-  Moon,
-  Sun,
+  Trophy,
+  LogIn,
+  ArrowRight,
+  Sparkles,
+  QrCode,
+  Settings,
   Palette,
   Download,
   Share2,
-  QrCode,
-  Settings,
-  LogIn,
-  ArrowRight,
-  AlertCircle,
-  Sparkles,
-  Copy,
   Printer,
-  Lock,
-  Shield,
-  Star,
-  Trophy,
-  History,
-  RefreshCw,
-  Eye,
-  EyeOff,
-  CheckCircle,
-  AlertTriangle,
-  Zap,
-  Flower,
-  SunDim,
-  Droplets,
-  Thermometer,
-  Wind,
-  Calendar,
-  Clock3,
-  Award,
-  TrendingUp,
-  Heart,
-  MessageCircle,
-  Users,
-  Globe,
-  Smartphone,
-  Laptop,
-  Battery,
-  BatteryCharging,
-  Volume2,
-  VolumeX,
-  Bell,
-  BellOff,
-  Trash2,
-  RotateCcw,
-  ChevronDown,
-  ChevronUp,
-  Search,
-  Filter,
-  SlidersHorizontal,
-  Image,
-  Video,
-  Music,
-  FileText,
-  FileCode,
-  FolderOpen,
-  Home,
-  Menu,
-  Plus,
-  Minus,
-  Maximize2,
-  Minimize2,
-  ArrowUpRight,
-  ArrowDownLeft,
-  Send,
-  Inbox,
-  Archive,
-  Bookmark,
-  Tag,
-  Hash,
-  AtSign,
-  Percent,
-  DollarSign,
-  Euro,
-  PoundSterling,
-  Bitcoin,
-  Gift,
-  Package,
-  ShoppingCart,
-  CreditCard,
-  Wallet,
-  Banknote,
-  PiggyBank,
-  Landmark,
-  Building,
-  Building2,
-  Store,
-  Factory,
-  Warehouse,
-  Truck,
-  Plane,
-  Ship,
-  Train,
-  Car,
-  Bike,
-  Fuel,
-  Map,
-  Navigation,
-  Compass,
-  Flag,
-  Anchor,
-  Mountain,
-  Trees,
-  Sun as SunIcon,
-  Moon as MoonIcon,
-  CloudRain,
-  CloudSnow,
-  Zap as Lightning,
-  Wind as WindIcon,
-  ThermometerSun,
-  Droplets as Water,
-  Flower2,
-  Sprout,
-  TreePine,
-  Palmtree,
-  Wheat,
-  Apple,
-  Carrot,
-  Beef,
-  Milk,
-  Coffee,
-  Pizza,
-  Cake,
-  Utensils,
-  Cookie,
-  IceCream,
-  Popcorn,
-  Candy,
-  Beer,
-  Wine,
-  Martini,
-  Coffee as CoffeeIcon,
-  Soup,
-  Salad,
-  Sandwich,
-  Pizza as PizzaIcon,
-  Cake as CakeIcon,
-  Cookie as CookieIcon,
-  IceCream as IceCreamIcon,
-  Candy as CandyIcon,
-  Beer as BeerIcon,
-  Wine as WineIcon,
-  Martini as MartiniIcon,
-  Coffee as CoffeeIcon2,
-  Soup as SoupIcon,
-  Salad as SaladIcon,
-  Sandwich as SandwichIcon,
-  Pizza as PizzaIcon2,
-  Cake as CakeIcon2,
-  Cookie as CookieIcon2,
-  IceCream as IceCreamIcon2,
-  Candy as CandyIcon2,
-  Beer as BeerIcon2,
-  Wine as WineIcon2,
-  Martini as MartiniIcon2,
+  User,
+  Sun,
+  Moon,
 } from "lucide-react";
 
-// Safe Parse
+// Safe Parse for localStorage
 const safeParse = (key, fallback) => {
   try {
     const item = localStorage.getItem(key);
@@ -232,7 +86,6 @@ const LoginAlert = ({ onLogin }) => (
           <Leaf className="w-14 h-14 text-green-600 dark:text-green-400" />
         </div>
       </motion.div>
-
       <h2 className="text-3xl font-bold text-center text-green-800 dark:text-green-300 mb-3">
         Welcome to Your Garden
       </h2>
@@ -240,7 +93,6 @@ const LoginAlert = ({ onLogin }) => (
         Log in to access your personalized profile, track your plants, and
         connect with the community.
       </p>
-
       <div className="flex flex-col gap-4">
         <motion.button
           whileHover={{ scale: 1.03 }}
@@ -252,7 +104,6 @@ const LoginAlert = ({ onLogin }) => (
           Login Now
           <ArrowRight className="w-6 h-6" />
         </motion.button>
-
         <motion.button
           whileHover={{ scale: 1.02 }}
           whileTap={{ scale: 0.98 }}
@@ -262,7 +113,6 @@ const LoginAlert = ({ onLogin }) => (
           Go Back
         </motion.button>
       </div>
-
       <motion.div
         animate={{ opacity: [0.7, 1, 0.7] }}
         transition={{ duration: 2, repeat: Infinity }}
@@ -284,24 +134,31 @@ const FloatingInput = ({
   type = "text",
   maxLength,
   showCount,
+  disabled,
   ...props
 }) => (
   <div className="relative z-0 w-full mb-6 group">
     {type === "textarea" ? (
       <textarea
         {...props}
+        disabled={disabled}
         placeholder=" "
         rows={3}
         maxLength={maxLength}
-        className="block py-2.5 px-0 w-full text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none dark:text-gray-100 dark:border-gray-600 dark:focus:border-green-400 focus:outline-none focus:ring-0 focus:border-green-600 peer resize-none"
+        className={`block py-2.5 px-0 w-full text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none dark:text-gray-100 dark:border-gray-600 dark:focus:border-green-400 focus:outline-none focus:ring-0 focus:border-green-600 peer resize-none ${
+          disabled ? "bg-gray-200 dark:bg-gray-700 cursor-not-allowed" : ""
+        }`}
       />
     ) : (
       <input
         {...props}
         type={type}
+        disabled={disabled}
         placeholder=" "
         maxLength={maxLength}
-        className="block py-2.5 px-0 w-full text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none dark:text-gray-100 dark:border-gray-600 dark:focus:border-green-400 focus:outline-none focus:ring-0 focus:border-green-600 peer"
+        className={`block py-2.5 px-0 w-full text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none dark:text-gray-100 dark:border-gray-600 dark:focus:border-green-400 focus:outline-none focus:ring-0 focus:border-green-600 peer ${
+          disabled ? "bg-gray-200 dark:bg-gray-700 cursor-not-allowed" : ""
+        }`}
       />
     )}
     <label className="absolute text-gray-500 dark:text-gray-400 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">
@@ -400,12 +257,11 @@ const Profile = () => {
     }
   }, [formData, isEditing]);
 
-  // Theme
+  // Theme Mode
   useEffect(() => {
     localStorage.setItem("darkMode", JSON.stringify(isDarkMode));
     document.documentElement.classList.toggle("dark", isDarkMode);
   }, [isDarkMode]);
-
   useEffect(() => localStorage.setItem("themeColor", themeColor), [themeColor]);
 
   const themeClasses = {
@@ -534,6 +390,7 @@ END:VCARD`;
     toast.success("Email copied!");
   };
 
+  // Completion calculation
   const fieldsToCheck = Object.keys(formData).filter(
     (k) => !["lastUpdated", "avatarURL", "photoURL"].includes(k)
   );
@@ -543,10 +400,33 @@ END:VCARD`;
       100
   );
 
+  // Dynamic badge logic
+  const badges = [];
+  if (completion >= 25) badges.push("Sprout Star");
+  if (completion >= 50) badges.push("Leaf Master");
+  if (completion >= 75) badges.push("Eco Expert");
+  if (completion === 100) badges.push("Green Guru");
+  if (formData.favoritePlants?.match(/rose|orchid|cactus/i)) {
+    badges.push("Plant Collector");
+  }
+
+  // Level calculation (every 20% = 1 level)
+  const level = Math.floor(completion / 20);
+
   if (isChecking) return <LoadingSpinner />;
   if (!isLoggedIn) return <LoginAlert onLogin={() => navigate("/login")} />;
   if (isLoading) return <LoadingSpinner />;
 
+  // Profile field suggestions/tips (simple)
+  const plantTip = formData.favoritePlants?.toLowerCase().includes("cactus")
+    ? "Cacti need low water! 🌵"
+    : formData.favoritePlants?.toLowerCase().includes("rose")
+    ? "Roses love sunlight! 🌹"
+    : formData.favoritePlants?.toLowerCase().includes("orchid")
+    ? "Orchids need shade and filtered light! 🌸"
+    : "";
+
+  // Detail ListItem component
   const DetailListItem = ({ icon: Icon, title, value, badge }) => {
     if (!value) return null;
     let displayValue = value;
@@ -602,7 +482,6 @@ END:VCARD`;
         className={`min-h-screen bg-gradient-to-br ${currentGradient} dark:from-gray-900 dark:to-gray-800 p-4 transition-all duration-500`}
       >
         <Toaster position="top-right" reverseOrder={false} />
-
         <div
           ref={profileRef}
           className="bg-white/90 dark:bg-gray-800/90 rounded-3xl shadow-2xl border border-green-200 dark:border-green-700 p-6 sm:p-10 w-full max-w-2xl mx-auto backdrop-blur-sm"
@@ -633,7 +512,6 @@ END:VCARD`;
               </>
             )}
           </div>
-
           {/* Avatar */}
           <div className="relative -mt-20 flex justify-center mb-6">
             <motion.div
@@ -664,7 +542,6 @@ END:VCARD`;
               </>
             )}
           </div>
-
           {/* Header */}
           <header className="text-center mb-8">
             <h1 className="text-3xl sm:text-4xl font-bold text-gray-800 dark:text-white mb-2">
@@ -679,18 +556,25 @@ END:VCARD`;
                 {user.email}
               </span>
             </p>
-            <div className="flex justify-center gap-2 mt-3">
+            <div className="flex justify-center gap-2 mt-3 flex-wrap">
               <span className="px-3 py-1 text-xs rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900 dark:text-emerald-300">
-                Level {Math.floor(completion / 20)} Gardener
+                Level {level} Gardener
               </span>
               {completion === 100 && (
-                <span className="px-3 py-1 text-xs rounded-full bg-yellow-100 text-yellow-700 dark:bg-yellow-900 dark:text-yellow-300">
+                <span className="px-3 py-1 text-xs rounded-full bg-yellow-100 text-yellow-700 dark:bg-yellow-900 dark:text-yellow-300 animate-pulse">
                   Completed
                 </span>
               )}
+              {badges.map((badge) => (
+                <span
+                  key={badge}
+                  className="px-2 py-1 bg-emerald-200 text-emerald-800 rounded-full text-xs font-semibold"
+                >
+                  {badge}
+                </span>
+              ))}
             </div>
           </header>
-
           {/* Progress */}
           <div className="mb-6">
             <div className="flex justify-between text-sm mb-2">
@@ -710,7 +594,6 @@ END:VCARD`;
               />
             </div>
           </div>
-
           {/* View Mode */}
           {!isEditing ? (
             <>
@@ -725,6 +608,11 @@ END:VCARD`;
                   title="Favorite Plants"
                   value={user.favoritePlants}
                   icon={Leaf}
+                  badge={
+                    user.favoritePlants?.match(/rose|orchid|cactus/i)
+                      ? "Collector"
+                      : null
+                  }
                 />
                 <DetailListItem
                   title="Location"
@@ -747,7 +635,6 @@ END:VCARD`;
                   icon={Clock}
                 />
               </section>
-
               <div className="flex justify-center gap-3 mb-8">
                 {user.facebook && (
                   <a
@@ -790,7 +677,6 @@ END:VCARD`;
                   </a>
                 )}
               </div>
-
               {/* Action Bar */}
               <div className="flex items-center justify-center gap-3">
                 <motion.button
@@ -801,7 +687,6 @@ END:VCARD`;
                 >
                   <Edit className="w-5 h-5" /> Edit Profile
                 </motion.button>
-
                 <div className="relative">
                   <motion.button
                     whileHover={{ scale: 1.1 }}
@@ -811,7 +696,6 @@ END:VCARD`;
                   >
                     <Settings className="w-5 h-5 text-gray-700 dark:text-gray-300" />
                   </motion.button>
-
                   <AnimatePresence>
                     {showActionMenu && (
                       <motion.div
@@ -927,6 +811,12 @@ END:VCARD`;
                 onChange={handleChange}
                 label="Favorite Plants"
               />
+              {/* Field tip on favoritePlants */}
+              {plantTip && (
+                <div className="mt-[-16px] mb-2 text-xs text-emerald-500">
+                  {plantTip}
+                </div>
+              )}
               <FloatingInput
                 name="location"
                 value={formData.location}
@@ -987,10 +877,14 @@ END:VCARD`;
                   <X className="w-5 h-5" /> Cancel
                 </button>
               </div>
+              {autoSave && (
+                <div className="mt-3 text-xs text-green-600 dark:text-green-400 font-semibold flex items-center gap-2">
+                  <Sparkles className="w-4 h-4" /> Draft Auto-Saved!
+                </div>
+              )}
             </form>
           )}
         </div>
-
         {/* Modals */}
         <AnimatePresence>
           {showThemePicker && (
@@ -1033,7 +927,6 @@ END:VCARD`;
             </motion.div>
           )}
         </AnimatePresence>
-
         <AnimatePresence>
           {showQR && (
             <motion.div
@@ -1059,6 +952,46 @@ END:VCARD`;
                   className="mt-6 w-full bg-emerald-600 text-white py-3 rounded-2xl font-bold"
                 >
                   Close
+                </button>
+              </motion.div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+        {/* 🎉 Completion Modal */}
+        <AnimatePresence>
+          {completion === 100 && (
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              className="fixed inset-0 bg-black/80 flex justify-center items-center z-50"
+            >
+              <motion.div
+                initial={{ scale: 0.9 }}
+                animate={{ scale: 1 }}
+                className="bg-white dark:bg-gray-900 p-10 max-w-md rounded-3xl text-center shadow-2xl"
+              >
+                <Trophy className="w-10 h-10 mx-auto text-yellow-500 mb-3" />
+                <h2 className="text-2xl font-bold mb-2 text-emerald-700 dark:text-emerald-300">
+                  Congratulations!
+                </h2>
+                <p className="mt-2 mb-4 font-medium text-gray-700 dark:text-gray-200">
+                  You are now a <b>Green Guru! 🌿</b>
+                </p>
+                <div className="flex gap-2 justify-center mb-6">
+                  {badges.map((badge) => (
+                    <span
+                      key={badge}
+                      className="px-2 py-1 bg-emerald-200 text-emerald-800 rounded-full text-xs font-semibold"
+                    >
+                      {badge}
+                    </span>
+                  ))}
+                </div>
+                <button
+                  className="mt-6 py-3 px-6 bg-emerald-600 rounded-xl text-white font-bold"
+                  onClick={() => window.location.reload()}
+                >
+                  Celebrate!
                 </button>
               </motion.div>
             </motion.div>
